@@ -1,0 +1,2431 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedTerm Blood Mastery | بنك أسئلة المصطلحات الطبية - وحدة الدم</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Cairo', 'sans-serif'],
+            arabic: ['Cairo', 'Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg-primary: #f8fafc;
+      --bg-secondary: #ffffff;
+      --bg-tertiary: #f1f5f9;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --border-color: #e2e8f0;
+    }
+
+    html.dark {
+      --bg-primary: #0b1120;
+      --bg-secondary: #111827;
+      --bg-tertiary: #1e293b;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --border-color: #334155;
+    }
+
+    * {
+      user-select: none !important;
+      -webkit-user-select: none !important;
+      -moz-user-select: none !important;
+      -ms-user-select: none !important;
+      -webkit-touch-callout: none !important;
+    }
+    input, textarea {
+      user-select: text !important;
+      -webkit-user-select: text !important;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    html[dir="rtl"] body {
+      font-family: 'Cairo', 'Inter', sans-serif;
+    }
+
+    html[dir="ltr"] body {
+      font-family: 'Inter', 'Cairo', sans-serif;
+    }
+
+    .surface-card {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.15s ease;
+    }
+
+    .surface-subtle {
+      background-color: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+    }
+
+    .text-muted {
+      color: var(--text-secondary);
+    }
+
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.4);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-rose-500 selection:text-white">
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 surface-card shadow-sm backdrop-blur-md bg-opacity-95">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+      <!-- Brand Logo -->
+      <div class="flex items-center gap-3 cursor-pointer" onclick="app.navigate('dashboard')">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-rose-600 to-red-700 flex items-center justify-center text-white shadow-md shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3.5c-3.5 4.5-6 7.8-6 11a6 6 0 0012 0c0-3.2-2.5-6.5-6-11z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-extrabold text-base sm:text-lg tracking-tight leading-tight" data-i18n="appTitle">MedTerm: The Blood</h1>
+          <p class="text-xs text-muted hidden sm:block" data-i18n="appSubtitle">Unit 4 Interactive Quiz Bank (50 Questions)</p>
+        </div>
+      </div>
+
+      <!-- Center Nav Pills (Desktop) -->
+      <nav class="hidden md:flex items-center gap-1 p-1 rounded-xl surface-subtle">
+        <button onclick="app.navigate('dashboard')" id="nav-dashboard" class="nav-btn px-4 py-1.5 rounded-lg text-sm font-semibold transition" data-i18n="navDashboard">Dashboard</button>
+        <button onclick="app.navigate('study')" id="nav-study" class="nav-btn px-4 py-1.5 rounded-lg text-sm font-semibold transition" data-i18n="navStudy">Study Bank (50 Q)</button>
+        <button onclick="app.navigate('exam')" id="nav-exam" class="nav-btn px-4 py-1.5 rounded-lg text-sm font-semibold transition" data-i18n="navExam">Mock Quiz (25 Q)</button>
+      </nav>
+
+      <!-- Right Controls: Language & Dark/Light Mode -->
+      <div class="flex items-center gap-2">
+        <button onclick="app.toggleLanguage()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl surface-subtle hover:border-rose-500 text-xs sm:text-sm font-bold transition shadow-sm" title="Switch Language / تغيير اللغة">
+          <svg class="w-4 h-4 text-rose-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
+          </svg>
+          <span id="lang-label">العربية</span>
+        </button>
+
+        <button onclick="app.toggleTheme()" class="p-2.5 rounded-xl surface-subtle hover:border-rose-500 transition shadow-sm" aria-label="Toggle Theme">
+          <svg class="w-5 h-5 text-amber-400 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg class="w-5 h-5 text-slate-700 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Bar -->
+    <div class="flex md:hidden border-t border-slate-200 dark:border-slate-800 px-2 py-1.5 gap-1 justify-around bg-opacity-95">
+      <button onclick="app.navigate('dashboard')" id="mnav-dashboard" class="flex-1 py-1.5 rounded-lg text-xs font-bold text-center transition" data-i18n="navDashboardShort">Dashboard</button>
+      <button onclick="app.navigate('study')" id="mnav-study" class="flex-1 py-1.5 rounded-lg text-xs font-bold text-center transition" data-i18n="navStudyShort">Study (50 Q)</button>
+      <button onclick="app.navigate('exam')" id="mnav-exam" class="flex-1 py-1.5 rounded-lg text-xs font-bold text-center transition" data-i18n="navExamShort">Quiz (25 Q)</button>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main id="app-root" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6"></main>
+
+  <!-- Custom Confirmation Modal -->
+  <div id="custom-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+    <div class="surface-card rounded-2xl max-w-md w-full p-6 shadow-2xl transform transition-all">
+      <h3 id="modal-title" class="text-lg font-extrabold mb-2">Confirm Action</h3>
+      <p id="modal-body" class="text-sm text-muted mb-6 leading-relaxed"></p>
+      <div class="flex justify-end gap-3">
+        <button id="modal-cancel" class="px-4 py-2 rounded-xl surface-subtle text-sm font-semibold hover:opacity-80 transition">Cancel</button>
+        <button id="modal-confirm" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold transition shadow">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-sm font-semibold shadow-xl transition-opacity"></div>
+
+<script>
+const I18N = {
+  en: {
+    appTitle: "MedTerm: The Blood",
+    appSubtitle: "Unit 4 Interactive Question Bank (50 Questions)",
+    navDashboard: "Dashboard",
+    navStudy: "Study Bank (50 Q)",
+    navExam: "Timed Quiz (25 Q)",
+    navDashboardShort: "Dashboard",
+    navStudyShort: "All 50 Qs",
+    navExamShort: "Timed Quiz",
+    heroTitle: "Master Medical Terminology: Unit 4 (The Blood)",
+    heroDesc: "Complete 50-question bilingual practice bank covering Blood Components, Roots & Combining Forms, Prefixes, Suffixes, Word Breakdowns, and Clinical Associations.",
+    startExamBtn: "Start 25-Question Timed Quiz",
+    browseChaptersBtn: "Study All 50 Questions",
+    totalQuestionsLabel: "Total Bank Questions",
+    questionsAnsweredLabel: "Questions Practiced",
+    overallAccuracyLabel: "Overall Accuracy",
+    bestExamScoreLabel: "Best Quiz Score",
+    topicsOverviewTitle: "Unit 4 Sections Breakdown (50 Questions Total)",
+    resetProgressBtn: "Reset Study Progress",
+    resetConfirmTitle: "Reset All Progress?",
+    resetConfirmBody: "This will clear your answered questions, section mastery stats, and quiz history. This cannot be undone.",
+    cancel: "Cancel",
+    confirm: "Confirm",
+    progressResetToast: "Study progress has been reset.",
+    searchPlaceholder: "Search root, prefix, suffix, or term (e.g., hemat/o, -penia, Buffy coat, Pancytopenia)...",
+    filterAll: "All (50)",
+    filterUnanswered: "Unanswered",
+    filterIncorrect: "Incorrect",
+    filterMastered: "Correct",
+    questionWord: "Question",
+    ofWord: "of",
+    explanationTitle: "Terminology Breakdown & Explanation",
+    nextPage: "Next Page",
+    prevPage: "Previous",
+    showingRange: "Showing",
+    examSetupTitle: "Unit 4: The Blood — Timed Mock Quiz",
+    examSetupDesc: "Simulates your class quiz with 25 randomized questions drawn evenly across all Unit 4 topics (Components, Roots, Prefixes, Suffixes & Clinical Terms).",
+    examRules1: "25 Multiple-Choice Questions (Balanced across all 4 sections)",
+    examRules2: "25-Minute Countdown Timer with Auto-Submit",
+    examRules3: "Question Navigator Palette & Flag-for-Review",
+    examRules4: "Instant Bilingual Switching (EN / عربي) & Full Answer Review",
+    beginExamNow: "Begin 25-Question Quiz Now",
+    timeRemaining: "Time Remaining",
+    flagQuestion: "Flag for Review",
+    flagged: "Flagged",
+    submitExam: "Submit Quiz",
+    submitExamConfirmTitle: "Submit Quiz Now?",
+    submitExamConfirmBody: "Are you sure you want to submit your quiz now? Unanswered questions will be marked incorrect.",
+    examResultsTitle: "Quiz Performance Report",
+    scoreLabel: "Final Score",
+    passedBadge: "PASS — Ready for Quiz!",
+    needsReviewBadge: "NEEDS REVIEW — Keep Practicing",
+    sectionBreakdownTitle: "Performance Breakdown by Topic",
+    retakeExamBtn: "Take New 25-Question Quiz",
+    reviewAnswersTitle: "Full Answer & Explanation Review",
+    yourAnswer: "Your Answer",
+    correctAnswer: "Correct Answer",
+    notAnswered: "Not Answered",
+    previousQ: "Previous",
+    nextQ: "Next",
+    navigatorTitle: "Question Navigator",
+    answeredLegend: "Answered",
+    flaggedLegend: "Flagged",
+    unansweredLegend: "Unanswered",
+    noMatchingQuestions: "No questions match your current filter or search query."
+  },
+  ar: {
+    appTitle: "المصطلحات الطبية: الدم",
+    appSubtitle: "بنك أسئلة الوحدة الرابعة التفاعلي (50 سؤال)",
+    navDashboard: "الرئيسية والإحصائيات",
+    navStudy: "بنك الأسئلة (50 سؤال)",
+    navExam: "اختبار محاكي (25 سؤال)",
+    navDashboardShort: "الرئيسية",
+    navStudyShort: "الأسئلة (50)",
+    navExamShort: "كويز تجريبي",
+    heroTitle: "أتقن المصطلحات الطبية: الوحدة الرابعة (The Blood)",
+    heroDesc: "بنك أسئلة تفاعلي مجاني ثنائي اللغة يضم 50 سؤالاً شاملاً لكل محتوى المحاضرة: مكونات الدم، الجذور، البادئات، اللواحق، وتحليل الكلمات الطبية.",
+    startExamBtn: "ابدأ كويز تجريبي (25 سؤال)",
+    browseChaptersBtn: "دراسة الـ 50 سؤال كاملة",
+    totalQuestionsLabel: "إجمالي أسئلة البنك",
+    questionsAnsweredLabel: "الأسئلة المحلولة",
+    overallAccuracyLabel: "نسبة الدقة العامة",
+    bestExamScoreLabel: "أعلى نتيجة كويز",
+    topicsOverviewTitle: "أقسام الوحدة الرابعة (50 سؤال موزعة على 4 محاور)",
+    resetProgressBtn: "إعادة ضبط التقدم",
+    resetConfirmTitle: "إعادة ضبط جميع الإحصائيات؟",
+    resetConfirmBody: "سيؤدي هذا إلى مسح جميع إجاباتك السابقة ونسب الإتقان وسجل الاختبارات. لا يمكن التراجع عن هذا الإجراء.",
+    cancel: "إلغاء",
+    confirm: "تأكيد",
+    progressResetToast: "تمت إعادة ضبط التقدم الدراسي بنجاح.",
+    searchPlaceholder: "ابحث عن جذر، بادئة، لاحقة، أو مصطلح (مثل: hemat/o, -penia, Plasma, Anemia)...",
+    filterAll: "الكل (50)",
+    filterUnanswered: "غير محلولة",
+    filterIncorrect: "إجابات خاطئة",
+    filterMastered: "إجابات صحيحة",
+    questionWord: "سؤال",
+    ofWord: "من",
+    explanationTitle: "تحليل المصطلح والشرح",
+    nextPage: "الصفحة التالية",
+    prevPage: "السابقة",
+    showingRange: "عرض",
+    examSetupTitle: "كويز الوحدة الرابعة: مصطلحات الدم (The Blood)",
+    examSetupDesc: "يحاكي كويز المادة الحقيقي من خلال سحب 25 سؤالاً عشوائياً متوازناً من جميع محاور الوحدة الرابعة.",
+    examRules1: "25 سؤال اختيار من متعدد (موزعة بالتساوي على جميع المحاور)",
+    examRules2: "مؤقت تنازلي لمدة 25 دقيقة مع تسليم تلقائي عند انتهاء الوقت",
+    examRules3: "لوحة تنقل سريعة بين الأسئلة مع إمكانية وضع علامة للمراجعة",
+    examRules4: "ترجمة فورية أثناء الكويز ومراجعة شاملة لجميع الإجابات",
+    beginExamNow: "ابدأ الكويز التجريبي الآن",
+    timeRemaining: "الوقت المتبقي",
+    flagQuestion: "وضع علامة للمراجعة",
+    flagged: "معلّم للمراجعة",
+    submitExam: "تسليم الكويز",
+    submitExamConfirmTitle: "تسليم الكويز الآن؟",
+    submitExamConfirmBody: "هل أنت متأكد من رغبتك في تسليم الكويز الآن؟ الأسئلة غير المجابة ستُحتسب خاطئة.",
+    examResultsTitle: "تقرير أداء الكويز",
+    scoreLabel: "النتيجة النهائية",
+    passedBadge: "ناجح — جاهز للكويز!",
+    needsReviewBadge: "يحتاج مراجعة — واصل التدريب",
+    sectionBreakdownTitle: "تحليل الأداء حسب كل محور",
+    retakeExamBtn: "بدء كويز جديد (25 سؤال)",
+    reviewAnswersTitle: "مراجعة جميع الأسئلة والإجابات النموذجية",
+    yourAnswer: "إجابتك",
+    correctAnswer: "الإجابة الصحيحة",
+    notAnswered: "لم يتم الإجابة",
+    previousQ: "السابق",
+    nextQ: "التالي",
+    navigatorTitle: "خريطة الأسئلة",
+    answeredLegend: "مجاب",
+    flaggedLegend: "للمراجعة",
+    unansweredLegend: "غير مجاب",
+    noMatchingQuestions: "لا توجد أسئلة تطابق معايير البحث أو التصفية الحالية."
+  }
+};
+
+const SECTIONS = [
+  {
+    id: "Blood Components",
+    enTitle: "1. Introduction & Blood Components",
+    arTitle: "1. مقدمة ومكونات الدم",
+    enDesc: "Connective tissue, Plasma (55%), Water (92%), Buffy coat, Hematocrit, Formed elements (45%), Erythrocytes (99%), Leukocytes & Platelets (<1%).",
+    arDesc: "النسيج الضام، البلازما (55%)، الماء (92%)، الطبقة الشهباء Buffy coat، الهيماتوكريت، العناصر المتشكلة (45%)، الكريات الحمراء (99%)."
+  },
+  {
+    id: "Roots & Combining Forms",
+    enTitle: "2. Roots & Combining Forms",
+    arTitle: "2. الجذور والصيغ التركيبية (Roots)",
+    enDesc: "cyt/o, hemat/o, hem/o, isch/o, lymph/o, lymphaden/o, myel/o, phleb/o, ven/o, plasm/o, therm/o, thromb/o, arteri/o, ather/o, erythr/o, leuk/o.",
+    arDesc: "جميع جذور وحدة الدم مع الأمثلة التطبيقية مثل Ischemia, Myeloma, Phlebitis, Plasmapheresis, Arteriosclerosis, Atherosclerosis."
+  },
+  {
+    id: "Prefixes",
+    enTitle: "3. Prefixes & Word Breakdowns",
+    arTitle: "3. البادئات وتحليل الكلمات (Prefixes)",
+    enDesc: "a-, endo-, epi-, hypo-, hyper-, inter-, pan-, peri-, poly-, micro-, macro- with full medical term breakdowns.",
+    arDesc: "البادئات الطبية وتحليلها الكامل مثل Anemia, Endocytosis, Hypoxemia, Hyperemia, Interleukin, Pancytopenia, Polycythemia."
+  },
+  {
+    id: "Suffixes & Clinical",
+    enTitle: "4. Suffixes & Clinical Associations",
+    arTitle: "4. اللواحق والارتباطات السريرية (Suffixes)",
+    enDesc: "-emia, -genic, -ia, -itis, -logist, -logy, -lysis, -megaly, -oma, -osis, -penia, -poiesis, -scope, -scopy, -stasis & organ associations.",
+    arDesc: "اللواحق الطبية والارتباطات التشريحية مثل Hemolysis, Splenomegaly, Thrombocytopenia, Erythropoiesis, Hemostasis, Hemoglobinopathy."
+  }
+];
+
+const QUESTION_BANK = [
+  {
+    "id": 1,
+    "cat": "Blood Components",
+    "en": {
+      "q": "Why is blood classified as a unique connective tissue compared to other connective tissues in the body?",
+      "opts": [
+        "It lacks any cellular elements",
+        "It is composed entirely of white blood cells",
+        "Its extracellular matrix (plasma) is fluid rather than solid or gel-like",
+        "It does not circulate within the cardiovascular system"
+      ],
+      "exp": "Blood consists of cellular 'formed elements' suspended in a fluid extracellular matrix called plasma, making it unique among connective tissues."
+    },
+    "ar": {
+      "q": "لماذا يُصنف الدم كنسيج ضام فريد من نوعه مقارنة بالأنسجة الضامة الأخرى في الجسم؟",
+      "opts": [
+        "لأنه يفتقر إلى أي عناصر خلوية",
+        "لأنه يتكون بالكامل من خلايا الدم البيضاء",
+        "لأن مادته خارج الخلوية (البلازما) سائلة وليست صلبة أو هلامية",
+        "لأنه لا يدور داخل الجهاز القلبي الوعائي"
+      ],
+      "exp": "يتكون الدم من 'عناصر متشكلة' خلوية معلقة في مادة خارج خلوية سائلة تسمى البلازما، مما يجعله فريداً بين الأنسجة الضامة."
+    },
+    "ans": 2
+  },
+  {
+    "id": 2,
+    "cat": "Blood Components",
+    "en": {
+      "q": "Which three components make up the 'formed elements' (cellular elements) of blood?",
+      "opts": [
+        "Water, plasma proteins, and hormones",
+        "Plasma, buffy coat, and nutrients",
+        "Albumin, fibrinogen, and electrolytes",
+        "Red blood cells (RBCs), white blood cells (WBCs), and platelets"
+      ],
+      "exp": "The cellular elements of blood are referred to as the formed elements and include erythrocytes (RBCs), leukocytes (WBCs), and thrombocytes (platelets)."
+    },
+    "ar": {
+      "q": "ما هي المكونات الثلاثة التي تشكل 'العناصر المتشكلة' (العناصر الخلوية) في الدم؟",
+      "opts": [
+        "الماء، بروتينات البلازما، والهرمونات",
+        "البلازما، الطبقة الشهباء (Buffy coat)، والمغذيات",
+        "الألبومين، الفيبرينوجين، والإلكتروليتات",
+        "خلايا الدم الحمراء (RBCs)، خلايا الدم البيضاء (WBCs)، والصفائح الدموية (Platelets)"
+      ],
+      "exp": "تُعرف العناصر الخلوية للدم بالعناصر المتشكلة وتشمل كريات الدم الحمراء، كريات الدم البيضاء، والصفائح الدموية."
+    },
+    "ans": 3
+  },
+  {
+    "id": 3,
+    "cat": "Blood Components",
+    "en": {
+      "q": "When a blood sample is centrifuged in the laboratory, which layer settles at the bottom of the tube and consists of red blood cells?",
+      "opts": [
+        "Hematocrit (Erythrocytes)",
+        "Regulatory proteins",
+        "Plasma",
+        "Buffy coat"
+      ],
+      "exp": "Centrifugation separates blood into three layers: Plasma at the top, a thin middle Buffy coat (WBCs & platelets), and Hematocrit (RBCs) at the bottom."
+    },
+    "ar": {
+      "q": "عند طرد عينة الدم مركزياً في المختبر، أي طبقة تستقر في قاع الأنبوب وتتكون من خلايا الدم الحمراء؟",
+      "opts": [
+        "الهيماتوكريت (Hematocrit - خلايا الدم الحمراء)",
+        "البروتينات التنظيمية",
+        "البلازما (Plasma)",
+        "الطبقة الشهباء (Buffy coat)"
+      ],
+      "exp": "يفصل الطرد المركزي الدم إلى ثلاث طبقات: البلازما في الأعلى، طبقة وسطى رقيقة (Buffy coat)، والهيماتوكريت (خلايا الدم الحمراء) في الأسفل."
+    },
+    "ans": 0
+  },
+  {
+    "id": 4,
+    "cat": "Blood Components",
+    "en": {
+      "q": "What does the thin middle 'Buffy coat' layer of a centrifuged blood sample contain?",
+      "opts": [
+        "Hormones and nutrients",
+        "Water and plasma proteins",
+        "White blood cells and platelets",
+        "Only red blood cells"
+      ],
+      "exp": "The buffy coat lies between the top plasma layer and bottom hematocrit layer, containing leukocytes (WBCs) and platelets (<1% each of formed elements)."
+    },
+    "ar": {
+      "q": "ماذا تحتوي الطبقة الوسطى الرقيقة المسماة 'Buffy coat' في عينة الدم المفصولة بالطرد المركزي؟",
+      "opts": [
+        "الهرمونات والمغذيات",
+        "الماء وبروتينات البلازما",
+        "خلايا الدم البيضاء والصفائح الدموية",
+        "خلايا الدم الحمراء فقط"
+      ],
+      "exp": "تقع الطبقة الشهباء (Buffy coat) بين طبقة البلازما العلوية والهيماتوكريت السفلية، وتحتوي على خلايا الدم البيضاء والصفائح الدموية."
+    },
+    "ans": 2
+  },
+  {
+    "id": 5,
+    "cat": "Blood Components",
+    "en": {
+      "q": "What percentage of total normal blood volume does Plasma account for?",
+      "opts": [
+        "55 percent",
+        "92 percent",
+        "45 percent",
+        "Less than 1 percent"
+      ],
+      "exp": "Normal blood consists of 55% Plasma and 45% Formed elements."
+    },
+    "ar": {
+      "q": "ما هي النسبة المئوية التي تشكلها البلازما من إجمالي حجم الدم الطبيعي؟",
+      "opts": [
+        "55 بالمئة",
+        "92 بالمئة",
+        "45 بالمئة",
+        "أقل من 1 بالمئة"
+      ],
+      "exp": "يتكون الدم الطبيعي من 55% بلازما و 45% عناصر متشكلة."
+    },
+    "ans": 0
+  },
+  {
+    "id": 6,
+    "cat": "Blood Components",
+    "en": {
+      "q": "What percentage of Plasma itself is composed of water?",
+      "opts": [
+        "1 percent",
+        "92 percent",
+        "46 percent",
+        "99 percent"
+      ],
+      "exp": "Plasma is 92% water, along with plasma proteins, regulatory proteins (<1%), and other solutes (1%)."
+    },
+    "ar": {
+      "q": "ما هي النسبة المئوية للماء داخل مكونات البلازما نفسها؟",
+      "opts": [
+        "1 بالمئة",
+        "92 بالمئة",
+        "46 بالمئة",
+        "99 بالمئة"
+      ],
+      "exp": "تتكون البلازما من 92% ماء، بالإضافة إلى بروتينات البلازما، وبروتينات تنظيمية (<1%)، ومواد مذابة أخرى (1%)."
+    },
+    "ans": 1
+  },
+  {
+    "id": 7,
+    "cat": "Blood Components",
+    "en": {
+      "q": "Within the 'Formed elements' (45% of blood), what percentage is made up of Erythrocytes (red blood cells)?",
+      "opts": [
+        "54 percent",
+        "99 percent",
+        "92 percent",
+        "Less than 1 percent"
+      ],
+      "exp": "Erythrocytes make up 99% of the formed elements, while leukocytes and platelets each account for less than 1%."
+    },
+    "ar": {
+      "q": "ضمن 'العناصر المتشكلة' (45% من الدم)، ما هي النسبة التي تشكلها كريات الدم الحمراء (Erythrocytes)؟",
+      "opts": [
+        "54 بالمئة",
+        "99 بالمئة",
+        "92 بالمئة",
+        "أقل من 1 بالمئة"
+      ],
+      "exp": "تشكل كريات الدم الحمراء 99% من العناصر المتشكلة، بينما تشكل خلايا الدم البيضاء والصفائح الدموية أقل من 1% لكل منهما."
+    },
+    "ans": 1
+  },
+  {
+    "id": 8,
+    "cat": "Blood Components",
+    "en": {
+      "q": "Which subcomponents make up less than 1% of the formed elements in normal blood?",
+      "opts": [
+        "Erythrocytes and Water",
+        "Leukocytes and Platelets",
+        "Erythrocytes and Hematocrit",
+        "Plasma proteins and Water"
+      ],
+      "exp": "In the formed elements table, Erythrocytes represent 99%, whereas Leukocytes (<1%) and Platelets (<1%) make up the remainder."
+    },
+    "ar": {
+      "q": "أي مكونات فرعية تشكل أقل من 1% من العناصر المتشكلة في الدم الطبيعي؟",
+      "opts": [
+        "كريات الدم الحمراء والماء",
+        "خلايا الدم البيضاء (Leukocytes) والصفائح الدموية (Platelets)",
+        "كريات الدم الحمراء والهيماتوكريت",
+        "بروتينات البلازما والماء"
+      ],
+      "exp": "تشكل كريات الدم الحمراء 99% من العناصر المتشكلة، بينما تمثل خلايا الدم البيضاء (<1%) والصفائح الدموية (<1%) النسبة المتبقية."
+    },
+    "ans": 1
+  },
+  {
+    "id": 9,
+    "cat": "Blood Components",
+    "en": {
+      "q": "Which subcomponent accounts for 1% of Plasma alongside water (92%), plasma proteins, and regulatory proteins (<1%)?",
+      "opts": [
+        "Erythrocytes (1 percent)",
+        "Platelets (1 percent)",
+        "Other solutes (1 percent)",
+        "Buffy coat (1 percent)"
+      ],
+      "exp": "The subcomponents of Plasma are Water (92%), Plasma proteins, Regulatory proteins (<1%), and Other solutes (1%)."
+    },
+    "ar": {
+      "q": "أي مكون فرعي يمثل 1% من البلازما إلى جانب الماء (92%) وبروتينات البلازما والبروتينات التنظيمية (<1%)؟",
+      "opts": [
+        "كريات الدم الحمراء (1 بالمئة)",
+        "الصفائح الدموية (1 بالمئة)",
+        "مواد مذابة أخرى (Other solutes - 1 بالمئة)",
+        "الطبقة الشهباء (1 بالمئة)"
+      ],
+      "exp": "المكونات الفرعية للبلازما هي الماء (92%)، بروتينات البلازما، البروتينات التنظيمية (<1%)، ومواد مذابة أخرى (1%)."
+    },
+    "ans": 2
+  },
+  {
+    "id": 10,
+    "cat": "Blood Components",
+    "en": {
+      "q": "What is the primary physiological role of fluid plasma in the cardiovascular system?",
+      "opts": [
+        "It perpetually suspends the formed elements and enables them to circulate throughout the body",
+        "It produces red blood cells inside the heart",
+        "It removes all oxygen from erythrocytes",
+        "It solidifies to block all blood vessels permanently"
+      ],
+      "exp": "Plasma is mostly water, which perpetually suspends RBCs, WBCs, and platelets so they can circulate smoothly through the cardiovascular system."
+    },
+    "ar": {
+      "q": "ما هو الدور الفسيولوجي الأساسي للبلازما السائلة في الجهاز القلبي الوعائي؟",
+      "opts": [
+        "تبقي العناصر المتشكلة معلقة باستمرار وتمكنها من الدوران في جميع أنحاء الجسم",
+        "تنتج خلايا الدم الحمراء داخل القلب",
+        "تزيل كل الأكسجين من كريات الدم الحمراء",
+        "تتصلب لإغلاق جميع الأوعية الدموية بشكل دائم"
+      ],
+      "exp": "تتكون البلازما في معظمها من الماء، مما يبقي خلايا الدم الحمراء والبيضاء والصفائح معلقة لتدور بسلاسة في الجهاز القلبي الوعائي."
+    },
+    "ans": 0
+  },
+  {
+    "id": 11,
+    "cat": "Roots & Combining Forms",
+    "en": {
+      "q": "What is the meaning of the combining form 'isch/o' (as seen in Ischemia)?",
+      "opts": [
+        "Bone marrow",
+        "Clot",
+        "Fatty plaque",
+        "Deficiency, blockage"
+      ],
+      "exp": "'isch/o' means deficiency or blockage; thus 'Ischemia' refers to a lack of blood supply to tissue."
+    },
+    "ar": {
+      "q": "ما هو معنى الجذر/الصيغة التركيبية 'isch/o' (كما في كلمة Ischemia)؟",
+      "opts": [
+        "نخاع العظم (Bone marrow)",
+        "جلطة (Clot)",
+        "لويحة دهنية (Fatty plaque)",
+        "نقص أو انسداد (Deficiency, blockage)"
+      ],
+      "exp": "يعني الجذر 'isch/o' نقصاً أو انسداداً؛ وبالتالي تشير كلمة 'Ischemia' إلى نقص إمداد الدم للأنسجة."
+    },
+    "ans": 3
+  },
+  {
+    "id": 12,
+    "cat": "Roots & Combining Forms",
+    "en": {
+      "q": "Which two combining forms both mean 'vein'?",
+      "opts": [
+        "lymph/o and lymphaden/o",
+        "arteri/o and ather/o",
+        "hemat/o and hem/o",
+        "phleb/o and ven/o"
+      ],
+      "exp": "Both 'phleb/o' (e.g., Phlebitis = inflammation of a vein) and 'ven/o' (e.g., Venous = pertaining to a vein) mean vein."
+    },
+    "ar": {
+      "q": "أي صيغتين تركيبيتين تعني كلتاهما 'وريد' (Vein)؟",
+      "opts": [
+        "lymph/o و lymphaden/o",
+        "arteri/o و ather/o",
+        "hemat/o و hem/o",
+        "phleb/o و ven/o"
+      ],
+      "exp": "كل من 'phleb/o' (مثل Phlebitis = التهاب الوريد) و 'ven/o' (مثل Venous = وريدي) تعنيان وريد."
+    },
+    "ans": 3
+  },
+  {
+    "id": 13,
+    "cat": "Roots & Combining Forms",
+    "en": {
+      "q": "What does the combining form 'myel/o' refer to?",
+      "opts": [
+        "Fatty plaque",
+        "Blood clot",
+        "Bone marrow, spinal cord",
+        "Lymph node, lymph tissue"
+      ],
+      "exp": "'myel/o' means bone marrow or spinal cord. In hematology, 'Myeloma' is a tumor of the bone marrow."
+    },
+    "ar": {
+      "q": "إلى ماذا يشير الجذر/الصيغة التركيبية 'myel/o'؟",
+      "opts": [
+        "اللويحة الدهنية",
+        "الجلطة الدموية",
+        "نخاع العظم، الحبل الشوكي (Bone marrow, spinal cord)",
+        "العقدة اللمفاوية، النسيج اللمفاوي"
+      ],
+      "exp": "يعني الجذر 'myel/o' نخاع العظم أو الحبل الشوكي. وفي أمراض الدم، 'Myeloma' هو ورم في نخاع العظم."
+    },
+    "ans": 2
+  },
+  {
+    "id": 14,
+    "cat": "Roots & Combining Forms",
+    "en": {
+      "q": "What is the difference in meaning between 'arteri/o' and 'ather/o'?",
+      "opts": [
+        "Both mean hardening of the blood",
+        "'arteri/o' means vein, whereas 'ather/o' means heat",
+        "'arteri/o' means artery, whereas 'ather/o' means fatty plaque",
+        "'arteri/o' means clot, whereas 'ather/o' means cell"
+      ],
+      "exp": "'arteri/o' = artery (Arteriosclerosis = hardening of the arteries); 'ather/o' = fatty plaque (Atherosclerosis = buildup of fatty plaque in arteries)."
+    },
+    "ar": {
+      "q": "ما هو الفرق في المعنى بين الصيغتين التركيبيتين 'arteri/o' و 'ather/o'؟",
+      "opts": [
+        "كلاهما يعني تصلب الدم",
+        "'arteri/o' تعني وريد، بينما 'ather/o' تعني حرارة",
+        "'arteri/o' تعني شريان، بينما 'ather/o' تعني لويحة دهنية",
+        "'arteri/o' تعني جلطة، بينما 'ather/o' تعني خلية"
+      ],
+      "exp": "'arteri/o' تعني شريان (Arteriosclerosis = تصلب الشرايين)، بينما 'ather/o' تعني لويحة دهنية (Atherosclerosis = تراكم اللويحات الدهنية في الشرايين)."
+    },
+    "ans": 2
+  },
+  {
+    "id": 15,
+    "cat": "Roots & Combining Forms",
+    "en": {
+      "q": "What does the combining form 'thromb/o' mean?",
+      "opts": [
+        "Clot",
+        "Heat",
+        "Cell",
+        "Plasma"
+      ],
+      "exp": "'thromb/o' means clot (e.g., Thrombosis = formation of a blood clot; Thrombocytopenia = low platelets)."
+    },
+    "ar": {
+      "q": "ما هو معنى الصيغة التركيبية 'thromb/o'؟",
+      "opts": [
+        "جلطة / خثرة (Clot)",
+        "حرارة (Heat)",
+        "خلية (Cell)",
+        "بلازما (Plasma)"
+      ],
+      "exp": "'thromb/o' تعني جلطة أو خثرة دموية (مثل Thrombosis = تكوّن جلطة دموية)."
+    },
+    "ans": 0
+  },
+  {
+    "id": 16,
+    "cat": "Roots & Combining Forms",
+    "en": {
+      "q": "Which combining form means 'cell'?",
+      "opts": [
+        "cyt/o",
+        "therm/o",
+        "hem/o",
+        "plasm/o"
+      ],
+      "exp": "'cyt/o' means cell (used in Erythrocyte, Leukocyte, and Pancytopenia)."
+    },
+    "ar": {
+      "q": "أي صيغة تركيبية تعني 'خلية' (Cell)؟",
+      "opts": [
+        "cyt/o",
+        "therm/o",
+        "hem/o",
+        "plasm/o"
+      ],
+      "exp": "'cyt/o' تعني خلية (وتستخدم في مصطلحات مثل Erythrocyte و Leukocyte و Pancytopenia)."
+    },
+    "ans": 0
+  },
+  {
+    "id": 17,
+    "cat": "Roots & Combining Forms",
+    "en": {
+      "q": "What is the meaning of 'lymphaden/o'?",
+      "opts": [
+        "Bone marrow",
+        "Lymph node, lymph tissue",
+        "Fatty plaque",
+        "Red blood cell"
+      ],
+      "exp": "'lymph/o' means lymph or lymph tissue, while 'lymphaden/o' specifically means lymph node or lymph tissue."
+    },
+    "ar": {
+      "q": "ما هو معنى الصيغة التركيبية 'lymphaden/o'؟",
+      "opts": [
+        "نخاع العظم",
+        "العقدة اللمفاوية، النسيج اللمفاوي (Lymph node, lymph tissue)",
+        "اللويحة الدهنية",
+        "خلية الدم الحمراء"
+      ],
+      "exp": "'lymph/o' تعني اللمف أو النسيج اللمفاوي، بينما 'lymphaden/o' تعني تحديداً العقدة اللمفاوية أو النسيج اللمفاوي."
+    },
+    "ans": 1
+  },
+  {
+    "id": 18,
+    "cat": "Roots & Combining Forms",
+    "en": {
+      "q": "Which combining form means 'heat' (as seen in Hypothermia)?",
+      "opts": [
+        "thromb/o",
+        "leuk/o",
+        "erythr/o",
+        "therm/o"
+      ],
+      "exp": "'therm/o' means heat; 'Hypothermia' means abnormally low body temperature."
+    },
+    "ar": {
+      "q": "أي صيغة تركيبية تعني 'حرارة' (كما في كلمة Hypothermia)؟",
+      "opts": [
+        "thromb/o",
+        "leuk/o",
+        "erythr/o",
+        "therm/o"
+      ],
+      "exp": "'therm/o' تعني حرارة؛ وكلمة 'Hypothermia' تعني انخفاض درجة حرارة الجسم بشكل غير طبيعي."
+    },
+    "ans": 3
+  },
+  {
+    "id": 19,
+    "cat": "Roots & Combining Forms",
+    "en": {
+      "q": "What does the medical term 'Plasmapheresis' (from 'plasm/o') mean?",
+      "opts": [
+        "Inflammation of a vein",
+        "Hardening of the arteries",
+        "Removal of plasma from blood",
+        "Formation of red blood cells"
+      ],
+      "exp": "'plasm/o' means plasma, and 'Plasmapheresis' refers to the removal/separation of plasma from blood."
+    },
+    "ar": {
+      "q": "ماذا يعني المصطلح الطبي 'Plasmapheresis' (المشتق من 'plasm/o')؟",
+      "opts": [
+        "التهاب الوريد",
+        "تصلب الشرايين",
+        "فصل أو إزالة البلازما من الدم (Removal of plasma from blood)",
+        "تكوين خلايا الدم الحمراء"
+      ],
+      "exp": "'plasm/o' تعني البلازما، وكلمة 'Plasmapheresis' تعني فصل أو إزالة البلازما من الدم."
+    },
+    "ans": 2
+  },
+  {
+    "id": 20,
+    "cat": "Roots & Combining Forms",
+    "en": {
+      "q": "Which color-related combining forms correspond to 'Red' and 'White' respectively?",
+      "opts": [
+        "ather/o (red) and isch/o (white)",
+        "erythr/o (red) and leuk/o (white)",
+        "hem/o (red) and plasm/o (white)",
+        "leuk/o (red) and erythr/o (white)"
+      ],
+      "exp": "'erythr/o' means red (Erythrocyte = red blood cell) and 'leuk/o' means white (Leukocyte = white blood cell)."
+    },
+    "ar": {
+      "q": "أي صيغتين تركيبيتين مرتبطتين بالألوان تشيران إلى 'أحمر' و 'أبيض' على الترتيب؟",
+      "opts": [
+        "ather/o (أحمر) و isch/o (أبيض)",
+        "erythr/o (أحمر) و leuk/o (أبيض)",
+        "hem/o (أحمر) و plasm/o (أبيض)",
+        "leuk/o (أحمر) و erythr/o (أبيض)"
+      ],
+      "exp": "'erythr/o' تعني أحمر (Erythrocyte = خلية دم حمراء) و 'leuk/o' تعني أبيض (Leukocyte = خلية دم بيضاء)."
+    },
+    "ans": 1
+  },
+  {
+    "id": 21,
+    "cat": "Roots & Combining Forms",
+    "en": {
+      "q": "What does the word 'Hemorrhage' (from 'hem/o') mean?",
+      "opts": [
+        "Enlargement of the spleen",
+        "Lack of blood supply to tissue",
+        "Study of blood",
+        "Excessive bleeding"
+      ],
+      "exp": "'hem/o' and 'hemat/o' both mean blood. 'Hemorrhage' means excessive bleeding, while 'Hematology' means the study of blood."
+    },
+    "ar": {
+      "q": "ماذا تعني كلمة 'Hemorrhage' (المشتقة من 'hem/o')؟",
+      "opts": [
+        "تضخم الطحال",
+        "نقص إمداد الدم للأنسجة",
+        "دراسة الدم",
+        "نزيف مفرط (Excessive bleeding)"
+      ],
+      "exp": "'hem/o' و 'hemat/o' تعنيان الدم. 'Hemorrhage' تعني نزيفاً مفرطاً، بينما 'Hematology' تعني علم دراسة الدم."
+    },
+    "ans": 3
+  },
+  {
+    "id": 22,
+    "cat": "Roots & Combining Forms",
+    "en": {
+      "q": "What is the exact meaning of 'Atherosclerosis'?",
+      "opts": [
+        "Tumor of the bone marrow",
+        "Hardening of the arteries without plaque specification",
+        "Inflammation of a vein",
+        "Buildup of fatty plaque in arteries"
+      ],
+      "exp": "From 'ather/o' (fatty plaque), 'Atherosclerosis' specifically means the buildup of fatty plaque in arteries."
+    },
+    "ar": {
+      "q": "ما هو المعنى الدقيق لمصطلح 'Atherosclerosis'؟",
+      "opts": [
+        "ورم في نخاع العظم",
+        "تصلب الشرايين بشكل عام",
+        "التهاب الوريد",
+        "تراكم اللويحات الدهنية في الشرايين (Buildup of fatty plaque in arteries)"
+      ],
+      "exp": "من الجذر 'ather/o' (لويحة دهنية)، يعني مصطلح 'Atherosclerosis' تراكم اللويحات الدهنية داخل الشرايين."
+    },
+    "ans": 3
+  },
+  {
+    "id": 23,
+    "cat": "Roots & Combining Forms",
+    "en": {
+      "q": "What does the term 'Venous' mean?",
+      "opts": [
+        "Inflammation of a vein",
+        "Pertaining to a vein",
+        "Formation of a clot",
+        "Pertaining to an artery"
+      ],
+      "exp": "'ven/o' means vein, and 'Venous' means pertaining to a vein."
+    },
+    "ar": {
+      "q": "ماذا يعني المصطلح 'Venous'؟",
+      "opts": [
+        "التهاب الوريد",
+        "متعلق بالوريد / وريدي (Pertaining to a vein)",
+        "تكوّن جلطة",
+        "متعلق بالشريان"
+      ],
+      "exp": "'ven/o' تعني وريد، وكلمة 'Venous' تعني متعلق بالوريد (وريدي)."
+    },
+    "ans": 1
+  },
+  {
+    "id": 24,
+    "cat": "Roots & Combining Forms",
+    "en": {
+      "q": "What does 'Lymphocyte' mean based on its combining form 'lymph/o'?",
+      "opts": [
+        "Blood clot",
+        "Red blood cell",
+        "Type of white blood cell",
+        "Plasma protein"
+      ],
+      "exp": "'lymph/o' means lymph or lymph tissue, and 'Lymphocyte' is a type of white blood cell."
+    },
+    "ar": {
+      "q": "ماذا تعني كلمة 'Lymphocyte' بناءً على صيغتها التركيبية 'lymph/o'؟",
+      "opts": [
+        "جلطة دموية",
+        "خلية دم حمراء",
+        "نوع من خلايا الدم البيضاء (Type of white blood cell)",
+        "بروتين بلازما"
+      ],
+      "exp": "'lymph/o' تعني اللمف أو النسيج اللمفاوي، والـ 'Lymphocyte' هي نوع من خلايا الدم البيضاء."
+    },
+    "ans": 2
+  },
+  {
+    "id": 25,
+    "cat": "Roots & Combining Forms",
+    "en": {
+      "q": "Which medical word means 'Hardening of the arteries'?",
+      "opts": [
+        "Atherosclerosis",
+        "Phlebitis",
+        "Thrombosis",
+        "Arteriosclerosis"
+      ],
+      "exp": "'Arteriosclerosis' (from arteri/o = artery) means hardening of the arteries."
+    },
+    "ar": {
+      "q": "أي كلمة طبية تعني 'تصلب الشرايين' (Hardening of the arteries)؟",
+      "opts": [
+        "Atherosclerosis",
+        "Phlebitis",
+        "Thrombosis",
+        "Arteriosclerosis"
+      ],
+      "exp": "مصطلح 'Arteriosclerosis' (من arteri/o = شريان) يعني تصلب الشرايين."
+    },
+    "ans": 3
+  },
+  {
+    "id": 26,
+    "cat": "Prefixes",
+    "en": {
+      "q": "What is the meaning of the prefix 'pan-' (as in Pancytopenia)?",
+      "opts": [
+        "Many, much",
+        "All, total",
+        "Between",
+        "Without, absence of"
+      ],
+      "exp": "'pan-' means all or total. 'Pancytopenia' = pan- (all) + cyt/o (cell) + -penia (deficiency) = deficiency of all blood cells."
+    },
+    "ar": {
+      "q": "ما هو معنى البادئة 'pan-' (كما في كلمة Pancytopenia)؟",
+      "opts": [
+        "كثير / متعدد (Many, much)",
+        "الكل / شامل (All, total)",
+        "بين (Between)",
+        "بدون / غياب (Without, absence of)"
+      ],
+      "exp": "تعني البادئة 'pan-' الكل أو الشامل. وكلمة 'Pancytopenia' تعني نقص جميع خلايا الدم."
+    },
+    "ans": 1
+  },
+  {
+    "id": 27,
+    "cat": "Prefixes",
+    "en": {
+      "q": "How do the prefixes 'epi-' and 'peri-' differ in meaning?",
+      "opts": [
+        "'epi-' means on, upon, over; 'peri-' means surrounding, around",
+        "'epi-' means within, in; 'peri-' means between",
+        "'epi-' means below; 'peri-' means above",
+        "'epi-' means all; 'peri-' means without"
+      ],
+      "exp": "'epi-' = on, upon, over; 'peri-' = surrounding, around (e.g., Peripheral = circulating blood cells in the periphery outside central circulation)."
+    },
+    "ar": {
+      "q": "كيف تختلف البادئتان 'epi-' و 'peri-' في المعنى؟",
+      "opts": [
+        "'epi-' تعني على أو فوق (on, upon, over)؛ بينما 'peri-' تعني محيط أو حول (surrounding, around)",
+        "'epi-' تعني داخل؛ بينما 'peri-' تعني بين",
+        "'epi-' تعني تحت؛ بينما 'peri-' تعني فوق",
+        "'epi-' تعني الكل؛ بينما 'peri-' تعني بدون"
+      ],
+      "exp": "'epi-' تعني على أو فوق، بينما 'peri-' تعني محيط أو حول (مثل Peripheral = خلايا الدم الدائرة في الأطراف خارج الدورة المركزية)."
+    },
+    "ans": 0
+  },
+  {
+    "id": 28,
+    "cat": "Prefixes",
+    "en": {
+      "q": "What is the breakdown and meaning of 'Endocytosis'?",
+      "opts": [
+        "endo- (between) + cyt/o (cell) + -osis: Signaling protein between cells",
+        "endo- (without) + cyt/o (cell) + -osis: Deficiency of all blood cells",
+        "endo- (within) + cyt/o (cell) + -osis: Cell engulfs substances from surroundings",
+        "endo- (above) + cyt/o (cell) + -osis: Excess of red blood cells"
+      ],
+      "exp": "'endo-' means within/in. 'Endocytosis' = endo- (within) + cyt/o (cell) + -osis (condition), where a cell engulfs substances from its surroundings."
+    },
+    "ar": {
+      "q": "ما هو تحليل ومعنى مصطلح 'Endocytosis'؟",
+      "opts": [
+        "endo- (بين) + cyt/o (خلية) + -osis: بروتين إشارة بين الخلايا",
+        "endo- (بدون) + cyt/o (خلية) + -osis: نقص جميع خلايا الدم",
+        "endo- (داخل) + cyt/o (خلية) + -osis: ابتلاع الخلية للمواد من محيطها",
+        "endo- (فوق) + cyt/o (خلية) + -osis: زيادة خلايا الدم الحمراء"
+      ],
+      "exp": "تعني 'endo-' داخل. ومصطلح 'Endocytosis' يعني قيام الخلية بابتلاع المواد من محيطها إلى داخلها."
+    },
+    "ans": 2
+  },
+  {
+    "id": 29,
+    "cat": "Prefixes",
+    "en": {
+      "q": "What does 'Interleukin' mean, and what does its prefix 'inter-' signify?",
+      "opts": [
+        "'inter-' means between; Interleukin is a signaling protein between white blood cells",
+        "'inter-' means within; Interleukin is a red blood cell tumor",
+        "'inter-' means below; Interleukin is low oxygen in the blood",
+        "'inter-' means many; Interleukin is excess platelets"
+      ],
+      "exp": "'Interleukin' breaks down into inter- (between) + leuk- (white) + -in, referring to signaling proteins between white blood cells."
+    },
+    "ar": {
+      "q": "ماذا يعني مصطلح 'Interleukin'، وماذا تدل بادئته 'inter-'؟",
+      "opts": [
+        "'inter-' تعني بين؛ و Interleukin هو بروتين إشارة بين خلايا الدم البيضاء",
+        "'inter-' تعني داخل؛ و Interleukin هو ورم في خلايا الدم الحمراء",
+        "'inter-' تعني تحت؛ و Interleukin هو نقص الأكسجين في الدم",
+        "'inter-' تعني كثير؛ و Interleukin هو زيادة الصفائح الدموية"
+      ],
+      "exp": "يتكون مصطلح 'Interleukin' من inter- (بين) + leuk- (أبيض) + -in، ويشير إلى بروتينات الإشارة والتواصل بين خلايا الدم البيضاء."
+    },
+    "ans": 0
+  },
+  {
+    "id": 30,
+    "cat": "Prefixes",
+    "en": {
+      "q": "Which prefix means 'many, much' and is used in 'Polycythemia'?",
+      "opts": [
+        "a-",
+        "hypo-",
+        "poly-",
+        "pan-"
+      ],
+      "exp": "'poly-' means many or much. 'Polycythemia' = poly- (many) + cyt/o (cell) + -emia (blood condition) = excess of red blood cells."
+    },
+    "ar": {
+      "q": "أي بادئة تعني 'كثير أو متعدد' (many, much) وتستخدم في مصطلح 'Polycythemia'؟",
+      "opts": [
+        "a-",
+        "hypo-",
+        "poly-",
+        "pan-"
+      ],
+      "exp": "تعني البادئة 'poly-' كثير أو متعدد. ومصطلح 'Polycythemia' يعني زيادة مفرطة في عدد خلايا الدم الحمراء."
+    },
+    "ans": 2
+  },
+  {
+    "id": 31,
+    "cat": "Prefixes",
+    "en": {
+      "q": "Contrast 'Hypoxemia' and 'Hyperemia':",
+      "opts": [
+        "Hypoxemia = absence of red blood cells; Hyperemia = tumor of bone marrow",
+        "Hypoxemia = low oxygen in the blood; Hyperemia = excess of blood in a part of the body",
+        "Hypoxemia = excess of blood; Hyperemia = low oxygen in the blood",
+        "Both mean low white blood cell count"
+      ],
+      "exp": "'hypo-' = below/deficient (Hypoxemia = low oxygen in blood); 'hyper-' = above/excessive (Hyperemia = excess of blood in a body part)."
+    },
+    "ar": {
+      "q": "قارن بين مصطلحي 'Hypoxemia' و 'Hyperemia':",
+      "opts": [
+        "Hypoxemia = غياب خلايا الدم الحمراء؛ Hyperemia = ورم نخاع العظم",
+        "Hypoxemia = انخفاض الأكسجين في الدم؛ Hyperemia = زيادة/احتقان الدم في جزء من الجسم",
+        "Hypoxemia = زيادة الدم؛ Hyperemia = انخفاض الأكسجين في الدم",
+        "كلاهما يعني انخفاض خلايا الدم البيضاء"
+      ],
+      "exp": "'hypo-' تعني منخفض/ناقص (Hypoxemia = نقص الأكسجين في الدم)؛ و 'hyper-' تعني مرتفع/زائد (Hyperemia = زيادة تدفق الدم في جزء من الجسم)."
+    },
+    "ans": 1
+  },
+  {
+    "id": 32,
+    "cat": "Prefixes",
+    "en": {
+      "q": "What is the exact meaning of 'Anemia' based on its prefix 'a-' and suffix '-emia'?",
+      "opts": [
+        "a- (between) + -emia (blood condition): Clotting of blood",
+        "a- (around) + -emia (blood condition): Peripheral blood circulation",
+        "a- (many) + -emia (blood condition): Excess of red blood cells",
+        "a- (without) + -emia (blood condition): Lack of enough red blood cells or hemoglobin"
+      ],
+      "exp": "'Anemia' = a- (absence of, without) + -emia (in the blood), meaning a lack of enough red blood cells or hemoglobin."
+    },
+    "ar": {
+      "q": "ما هو المعنى الدقيق لمصطلح 'Anemia' بناءً على بادئته 'a-' ولاحقته '-emia'؟",
+      "opts": [
+        "a- (بين) + -emia (حالة في الدم): تخثر الدم",
+        "a- (حول) + -emia (حالة في الدم): دوران الدم الطرفي",
+        "a- (كثير) + -emia (حالة في الدم): زيادة خلايا الدم الحمراء",
+        "a- (بدون) + -emia (حالة في الدم): نقص في عدد خلايا الدم الحمراء الكافية أو الهيموجلوبين"
+      ],
+      "exp": "'Anemia' (فقر الدم) تتكون من a- (بدون/نقص) + -emia (في الدم)، وتعني نقص خلايا الدم الحمراء الكافية أو الهيموجلوبين."
+    },
+    "ans": 3
+  },
+  {
+    "id": 33,
+    "cat": "Prefixes",
+    "en": {
+      "q": "What do the terms 'Microcytic' and 'Macrocytic' describe?",
+      "opts": [
+        "Microcytic = blood clot; Macrocytic = bleeding",
+        "Microcytic = high white blood cells; Macrocytic = low platelets",
+        "Microcytic = instrument to view cells; Macrocytic = process of viewing cells",
+        "Microcytic = abnormally small red blood cells; Macrocytic = abnormally large red blood cells"
+      ],
+      "exp": "'micro-' means small (Microcytic = abnormally small RBCs) and 'macro-' means large (Macrocytic = abnormally large RBCs)."
+    },
+    "ar": {
+      "q": "ماذا يصف المصطلحان 'Microcytic' و 'Macrocytic'؟",
+      "opts": [
+        "Microcytic = جلطة دموية؛ Macrocytic = نزيف",
+        "Microcytic = ارتفاع خلايا الدم البيضاء؛ Macrocytic = انخفاض الصفائح",
+        "Microcytic = أداة لرؤية الخلايا؛ Macrocytic = عملية فحص الخلايا",
+        "Microcytic = خلايا دم حمراء صغيرة الحجم بشكل غير طبيعي؛ Macrocytic = خلايا دم حمراء كبيرة الحجم بشكل غير طبيعي"
+      ],
+      "exp": "'micro-' تعني صغير (Microcytic = خلايا دم حمراء صغيرة بشكل غير طبيعي) و 'macro-' تعني كبير (Macrocytic = خلايا دم حمراء كبيرة بشكل غير طبيعي)."
+    },
+    "ans": 3
+  },
+  {
+    "id": 34,
+    "cat": "Prefixes",
+    "en": {
+      "q": "Which prefix means 'on, upon, over'?",
+      "opts": [
+        "hypo-",
+        "epi-",
+        "endo-",
+        "inter-"
+      ],
+      "exp": "In the blood prefixes list, 'epi-' means on, upon, over."
+    },
+    "ar": {
+      "q": "أي بادئة تعني 'على أو فوق' (on, upon, over)؟",
+      "opts": [
+        "hypo-",
+        "epi-",
+        "endo-",
+        "inter-"
+      ],
+      "exp": "في قائمة بادئات الدم، تعني 'epi-' على أو فوق (on, upon, over)."
+    },
+    "ans": 1
+  },
+  {
+    "id": 35,
+    "cat": "Prefixes",
+    "en": {
+      "q": "What does 'Peripheral' mean in hematology?",
+      "opts": [
+        "Circulating blood cells in the periphery (outside central circulation)",
+        "Blood cells trapped inside the bone marrow",
+        "Destruction of red blood cells",
+        "Deficiency of all blood cells"
+      ],
+      "exp": "'peri-' means around; 'Peripheral' refers to circulating blood elements outside central circulation."
+    },
+    "ar": {
+      "q": "ماذا يعني مصطلح 'Peripheral' في علم الدم؟",
+      "opts": [
+        "خلايا الدم الدائرة في الأطراف (خارج الدورة الدموية المركزية)",
+        "خلايا الدم المحبوسة داخل نخاع العظم",
+        "تدمير خلايا الدم الحمراء",
+        "نقص جميع خلايا الدم"
+      ],
+      "exp": "'peri-' تعني حول/محيط؛ و 'Peripheral' تشير إلى عناصر الدم الدائرة في الأطراف خارج الدورة المركزية."
+    },
+    "ans": 0
+  },
+  {
+    "id": 36,
+    "cat": "Prefixes",
+    "en": {
+      "q": "Which prefix means 'below, deficient'?",
+      "opts": [
+        "poly-",
+        "epi-",
+        "hyper-",
+        "hypo-"
+      ],
+      "exp": "'hypo-' means below or deficient (e.g., Hypoxemia, Hypothermia), whereas 'hyper-' means above or excessive."
+    },
+    "ar": {
+      "q": "أي بادئة تعني 'تحت أو ناقص' (below, deficient)؟",
+      "opts": [
+        "poly-",
+        "epi-",
+        "hyper-",
+        "hypo-"
+      ],
+      "exp": "'hypo-' تعني تحت أو ناقص (مثل Hypoxemia و Hypothermia)، بينما 'hyper-' تعني فوق أو مفرط."
+    },
+    "ans": 3
+  },
+  {
+    "id": 37,
+    "cat": "Prefixes",
+    "en": {
+      "q": "Which medical condition is defined as 'deficiency of all blood cells'?",
+      "opts": [
+        "Erythropoiesis",
+        "Leukocytosis",
+        "Pancytopenia",
+        "Polycythemia"
+      ],
+      "exp": "'Pancytopenia' combines pan- (all) + cyt/o (cell) + -penia (abnormal reduction/deficiency)."
+    },
+    "ar": {
+      "q": "أي حالة طبية تُعرّف بأنها 'نقص في جميع خلايا الدم' (deficiency of all blood cells)؟",
+      "opts": [
+        "Erythropoiesis",
+        "Leukocytosis",
+        "Pancytopenia",
+        "Polycythemia"
+      ],
+      "exp": "يجمع مصطلح 'Pancytopenia' بين pan- (الكل) + cyt/o (خلية) + -penia (نقص غير طبيعي)."
+    },
+    "ans": 2
+  },
+  {
+    "id": 38,
+    "cat": "Suffixes & Clinical",
+    "en": {
+      "q": "What is the meaning of the suffix '-poiesis' (as in Erythropoiesis and Thrombopoiesis)?",
+      "opts": [
+        "Stop, stopping, controlling",
+        "Formation",
+        "Abnormal reduction in number",
+        "Loosening, dissolution, separating"
+      ],
+      "exp": "'-poiesis' means formation. 'Erythropoiesis' is the formation of red blood cells, and 'Thrombopoiesis' is platelet formation."
+    },
+    "ar": {
+      "q": "ما هو معنى اللاحقة '-poiesis' (كما في Erythropoiesis و Thrombopoiesis)؟",
+      "opts": [
+        "إيقاف / تحكم (Stop, stopping, controlling)",
+        "تكوين / إنتاج (Formation)",
+        "انخفاض غير طبيعي في العدد (Abnormal reduction in number)",
+        "تحلل / تفكك / فصل (Loosening, dissolution, separating)"
+      ],
+      "exp": "تعني '-poiesis' تكويناً. 'Erythropoiesis' هي تكوين خلايا الدم الحمراء، و 'Thrombopoiesis' هي تكوين الصفائح الدموية."
+    },
+    "ans": 1
+  },
+  {
+    "id": 39,
+    "cat": "Suffixes & Clinical",
+    "en": {
+      "q": "What does the suffix '-lysis' mean in the word 'Hemolysis'?",
+      "opts": [
+        "Loosening, dissolution, separating (destruction of red blood cells)",
+        "Stopping of bleeding",
+        "Formation of new blood cells",
+        "Enlargement of an organ"
+      ],
+      "exp": "'-lysis' means loosening, dissolution, or separating; 'Hemolysis' is the destruction/breakdown of red blood cells."
+    },
+    "ar": {
+      "q": "ماذا تعني اللاحقة '-lysis' في كلمة 'Hemolysis'؟",
+      "opts": [
+        "تحلل / تفكك / فصل (تدمير خلايا الدم الحمراء)",
+        "إيقاف النزيف",
+        "تكوين خلايا دم جديدة",
+        "تضخم عضو"
+      ],
+      "exp": "تعني '-lysis' تحللاً أو تفككاً؛ ومصطلح 'Hemolysis' يعني تحلل وتدمير خلايا الدم الحمراء."
+    },
+    "ans": 0
+  },
+  {
+    "id": 40,
+    "cat": "Suffixes & Clinical",
+    "en": {
+      "q": "What is the difference between '-penia' and '-osis' in blood terminology?",
+      "opts": [
+        "'-penia' means abnormal reduction in number (e.g., Thrombocytopenia); '-osis' means abnormal condition/increase (e.g., Leukocytosis)",
+        "'-penia' means tumor; '-osis' means inflammation",
+        "'-penia' means specialist; '-osis' means specialty",
+        "'-penia' means instrument; '-osis' means process of viewing"
+      ],
+      "exp": "'-penia' = abnormal reduction in number (Leukopenia = low WBCs; Thrombocytopenia = low platelets); '-osis' = abnormal condition (Leukocytosis = high WBCs)."
+    },
+    "ar": {
+      "q": "ما هو الفرق بين اللاحقتين '-penia' و '-osis' في مصطلحات الدم؟",
+      "opts": [
+        "'-penia' تعني انخفاضاً غير طبيعي في العدد (مثل Thrombocytopenia)؛ و '-osis' تعني حالة غير طبيعية/ارتفاعاً (مثل Leukocytosis)",
+        "'-penia' تعني ورم؛ و '-osis' تعني التهاب",
+        "'-penia' تعني أخصائي؛ و '-osis' تعني تخصص",
+        "'-penia' تعني أداة؛ و '-osis' تعني عملية الفحص"
+      ],
+      "exp": "'-penia' تعني نقصاً غير طبيعي في العدد (Leukopenia = انخفاض WBCs)، بينما '-osis' تعني حالة غير طبيعية (Leukocytosis = ارتفاع WBCs)."
+    },
+    "ans": 0
+  },
+  {
+    "id": 41,
+    "cat": "Suffixes & Clinical",
+    "en": {
+      "q": "What does the suffix '-stasis' mean in 'Hemostasis'?",
+      "opts": [
+        "Originating in blood",
+        "Enlargement of the spleen",
+        "Stop, stopping, controlling (stopping bleeding)",
+        "Destruction of blood cells"
+      ],
+      "exp": "'-stasis' means stop, stopping, or controlling. 'Hemostasis' is the physiological process of stopping bleeding."
+    },
+    "ar": {
+      "q": "ماذا تعني اللاحقة '-stasis' في مصطلح 'Hemostasis'؟",
+      "opts": [
+        "ينشأ في الدم",
+        "تضخم الطحال",
+        "إيقاف / تحكم (إيقاف النزيف - Stopping bleeding)",
+        "تدمير خلايا الدم"
+      ],
+      "exp": "'-stasis' تعني إيقافاً أو تحكماً. ومصطلح 'Hemostasis' يعني إيقاف النزيف."
+    },
+    "ans": 2
+  },
+  {
+    "id": 42,
+    "cat": "Suffixes & Clinical",
+    "en": {
+      "q": "Contrast the suffixes '-scope' and '-scopy':",
+      "opts": [
+        "Both mean inflammation of blood vessels",
+        "'-scope' is a specialist; '-scopy' is a tumor",
+        "'-scope' is the process of viewing; '-scopy' is the instrument used to view",
+        "'-scope' is the instrument used to view (Microscope); '-scopy' is the process of viewing (Microscopy)"
+      ],
+      "exp": "'-scope' = instrument used to view (Microscope); '-scopy' = process of viewing/examining blood cells (Microscopy)."
+    },
+    "ar": {
+      "q": "قارن بين اللاحقتين '-scope' و '-scopy':",
+      "opts": [
+        "كلاهما يعني التهاب الأوعية الدموية",
+        "'-scope' أخصائي؛ و '-scopy' ورم",
+        "'-scope' هي عملية الرؤية؛ و '-scopy' هي الأداة المستخدمة للرؤية",
+        "'-scope' هي الأداة المستخدمة للرؤية (Microscope)؛ و '-scopy' هي عملية الرؤية والفحص (Microscopy)"
+      ],
+      "exp": "'-scope' هي الأداة المستخدمة للرؤية (Microscope)، بينما '-scopy' هي عملية الفحص والرؤية (Microscopy)."
+    },
+    "ans": 3
+  },
+  {
+    "id": 43,
+    "cat": "Suffixes & Clinical",
+    "en": {
+      "q": "Contrast '-logist' and '-logy':",
+      "opts": [
+        "'-logist' = tumor; '-logy' = enlargement",
+        "'-logist' = formation; '-logy' = dissolution",
+        "'-logist' = specialty; '-logy' = specialist",
+        "'-logist' = specialist/physician who studies and treats (Hematologist); '-logy' = specialty/study of (Hematology)"
+      ],
+      "exp": "'Hematologist' is the specialist who studies and treats blood disorders, whereas 'Hematology' is the medical specialty itself."
+    },
+    "ar": {
+      "q": "قارن بين اللاحقتين '-logist' و '-logy':",
+      "opts": [
+        "'-logist' = ورم؛ و '-logy' = تضخم",
+        "'-logist' = تكوين؛ و '-logy' = تحلل",
+        "'-logist' = التخصص؛ و '-logy' = الأخصائي",
+        "'-logist' = أخصائي/طبيب يدرس ويعالج (Hematologist)؛ و '-logy' = التخصص أو العلم (Hematology)"
+      ],
+      "exp": "'Hematologist' هو الطبيب الأخصائي في أمراض الدم وعلاجها، بينما 'Hematology' هو التخصص الطبي نفسه."
+    },
+    "ans": 3
+  },
+  {
+    "id": 44,
+    "cat": "Suffixes & Clinical",
+    "en": {
+      "q": "What is the meaning of 'Splenomegaly' and its suffix '-megaly'?",
+      "opts": [
+        "'-megaly' means enlarged/enlargement; Splenomegaly = enlargement of the spleen",
+        "'-megaly' means reduction; Splenomegaly = low platelets",
+        "'-megaly' means tumor; Splenomegaly = tumor of the bone marrow",
+        "'-megaly' means inflammation; Splenomegaly = inflammation of the liver"
+      ],
+      "exp": "'-megaly' means enlarged or enlargement; 'Splenomegaly' is the enlargement of the spleen."
+    },
+    "ar": {
+      "q": "ما هو معنى مصطلح 'Splenomegaly' ولاحقته '-megaly'؟",
+      "opts": [
+        "'-megaly' تعني تضخم؛ و Splenomegaly = تضخم الطحال (Enlargement of the spleen)",
+        "'-megaly' تعني نقص؛ و Splenomegaly = انخفاض الصفائح",
+        "'-megaly' تعني ورم؛ و Splenomegaly = ورم نخاع العظم",
+        "'-megaly' تعني التهاب؛ و Splenomegaly = التهاب الكبد"
+      ],
+      "exp": "'-megaly' تعني تضخماً؛ ومصطلح 'Splenomegaly' يعني تضخم الطحال."
+    },
+    "ans": 0
+  },
+  {
+    "id": 45,
+    "cat": "Suffixes & Clinical",
+    "en": {
+      "q": "What does the suffix '-oma' mean, and what is 'Myeloma'?",
+      "opts": [
+        "'-oma' means stopping; Myeloma is stopping bleeding",
+        "'-oma' means formation; Myeloma is platelet formation",
+        "'-oma' means tumor; Myeloma is a bone marrow tumor",
+        "'-oma' means inflammation; Myeloma is vein inflammation"
+      ],
+      "exp": "'-oma' means tumor; 'Myeloma' combines myel/o (bone marrow) + -oma (tumor) = bone marrow tumor."
+    },
+    "ar": {
+      "q": "ماذا تعني اللاحقة '-oma'، وما هو مرض 'Myeloma'؟",
+      "opts": [
+        "'-oma' تعني إيقاف؛ و Myeloma هو إيقاف النزيف",
+        "'-oma' تعني تكوين؛ و Myeloma هو تكوين الصفائح",
+        "'-oma' تعني ورم (Tumor)؛ و Myeloma هو ورم في نخاع العظم",
+        "'-oma' تعني التهاب؛ و Myeloma هو التهاب الوريد"
+      ],
+      "exp": "'-oma' تعني ورماً؛ ومصطلح 'Myeloma' يجمع myel/o (نخاع العظم) + -oma (ورم) = ورم نخاع العظم."
+    },
+    "ans": 2
+  },
+  {
+    "id": 46,
+    "cat": "Suffixes & Clinical",
+    "en": {
+      "q": "What does the suffix '-genic' mean in 'Hematogenic'?",
+      "opts": [
+        "Producing, originating, causing (originating in blood)",
+        "Condition of, diseased state",
+        "Instrument used to view",
+        "Abnormal reduction in number"
+      ],
+      "exp": "'-genic' means producing, originating, or causing; 'Hematogenic' means originating in or produced by the blood."
+    },
+    "ar": {
+      "q": "ماذا تعني اللاحقة '-genic' في كلمة 'Hematogenic'؟",
+      "opts": [
+        "مُنتِج / ناشئ عن / مسبب (ينشأ في الدم - Originating in blood)",
+        "حالة مرضية",
+        "أداة للرؤية",
+        "انخفاض غير طبيعي في العدد"
+      ],
+      "exp": "'-genic' تعني منتجاً أو ناشئاً عن أو مسبباً؛ وكلمة 'Hematogenic' تعني ناشئ في الدم."
+    },
+    "ans": 0
+  },
+  {
+    "id": 47,
+    "cat": "Suffixes & Clinical",
+    "en": {
+      "q": "Which suffixes both indicate a blood condition or abnormal/diseased state (as in Leukemia and Polycythemia)?",
+      "opts": [
+        "'-lysis' and '-stasis'",
+        "'-emia' (in the blood) and '-ia' (condition of, diseased/abnormal state)",
+        "'-scope' and '-scopy'",
+        "'-logist' and '-logy'"
+      ],
+      "exp": "'-emia' means in the blood (Anemia, Leukemia) and '-ia' means condition of, diseased state, or abnormal state (Polycythemia)."
+    },
+    "ar": {
+      "q": "أي لاحقتين تشيران إلى حالة في الدم أو حالة مرضية غير طبيعية (كما في Leukemia و Polycythemia)؟",
+      "opts": [
+        "'-lysis' و '-stasis'",
+        "'-emia' (في الدم) و '-ia' (حالة مرضية أو غير طبيعية)",
+        "'-scope' و '-scopy'",
+        "'-logist' و '-logy'"
+      ],
+      "exp": "'-emia' تعني في الدم (Anemia, Leukemia) و '-ia' تعني حالة مرضية أو غير طبيعية (Polycythemia)."
+    },
+    "ans": 1
+  },
+  {
+    "id": 48,
+    "cat": "Suffixes & Clinical",
+    "en": {
+      "q": "In the anatomical associations of blood terms, which term refers to 'disease affecting hemoglobin' (Blood Proteins)?",
+      "opts": [
+        "Splenomegaly",
+        "Hemoglobinopathy",
+        "Hematitis",
+        "Thrombocytopenia"
+      ],
+      "exp": "Under Blood Proteins in the anatomical associations list, 'Hemoglobinopathy' means a disease affecting hemoglobin."
+    },
+    "ar": {
+      "q": "في الارتباطات التشريحية لمصطلحات الدم، أي مصطلح يشير إلى 'مرض يصيب الهيموجلوبين' (بروتينات الدم)؟",
+      "opts": [
+        "Splenomegaly",
+        "Hemoglobinopathy",
+        "Hematitis",
+        "Thrombocytopenia"
+      ],
+      "exp": "ضمن قسم بروتينات الدم في الارتباطات التشريحية، يعني مصطلح 'Hemoglobinopathy' مرضاً يصيب الهيموجلوبين."
+    },
+    "ans": 1
+  },
+  {
+    "id": 49,
+    "cat": "Suffixes & Clinical",
+    "en": {
+      "q": "What does 'Hematitis' mean according to the suffix '-itis'?",
+      "opts": [
+        "Stopping of bleeding",
+        "Inflammation (inflammation of blood/liver)",
+        "Tumor of bone marrow",
+        "Excess of white blood cells"
+      ],
+      "exp": "'-itis' means inflammation; in the blood suffixes slide, 'Hematitis' is listed as inflammation of blood/liver."
+    },
+    "ar": {
+      "q": "ماذا يعني مصطلح 'Hematitis' وفقاً للاحقة '-itis'؟",
+      "opts": [
+        "إيقاف النزيف",
+        "التهاب (التهاب الدم/الكبد - Inflammation)",
+        "ورم نخاع العظم",
+        "زيادة خلايا الدم البيضاء"
+      ],
+      "exp": "'-itis' تعني التهاباً؛ ويُذكر مصطلح 'Hematitis' في شريحة لواحق الدم بمعنى التهاب الدم/الكبد."
+    },
+    "ans": 1
+  },
+  {
+    "id": 50,
+    "cat": "Suffixes & Clinical",
+    "en": {
+      "q": "Match the White Blood Cell conditions 'Leukocytosis' and 'Leukopenia' with their correct meanings:",
+      "opts": [
+        "Leukocytosis = low white blood cells; Leukopenia = high white blood cells",
+        "Leukocytosis = blood clot; Leukopenia = bleeding",
+        "Leukocytosis = high platelets; Leukopenia = low red blood cells",
+        "Leukocytosis = high white blood cells; Leukopenia = low white blood cells"
+      ],
+      "exp": "Under White Blood Cells associations: Leukocytosis (-osis = abnormal increase/condition) = high WBCs; Leukopenia (-penia = abnormal reduction) = low WBCs."
+    },
+    "ar": {
+      "q": "طابق حالتي خلايا الدم البيضاء 'Leukocytosis' و 'Leukopenia' مع معانيهما الصحيحة:",
+      "opts": [
+        "Leukocytosis = انخفاض خلايا الدم البيضاء؛ Leukopenia = ارتفاع خلايا الدم البيضاء",
+        "Leukocytosis = جلطة دموية؛ Leukopenia = نزيف",
+        "Leukocytosis = ارتفاع الصفائح؛ Leukopenia = انخفاض خلايا الدم الحمراء",
+        "Leukocytosis = ارتفاع خلايا الدم البيضاء؛ Leukopenia = انخفاض خلايا الدم البيضاء"
+      ],
+      "exp": "في ارتباطات خلايا الدم البيضاء: Leukocytosis تعني ارتفاع خلايا الدم البيضاء، و Leukopenia تعني انخفاض خلايا الدم البيضاء."
+    },
+    "ans": 3
+  }
+];
+
+const app = {
+  state: {
+    lang: localStorage.getItem('medterm_blood_lang') || 'en',
+    theme: localStorage.getItem('medterm_blood_theme') || 'light',
+    view: 'dashboard',
+    selectedSection: 'all',
+    studyFilter: 'all',
+    studySearch: '',
+    studyPage: 1,
+    perPage: 15,
+    studyAnswers: JSON.parse(localStorage.getItem('medterm_blood_answers') || '{}'),
+    bestExamScore: JSON.parse(localStorage.getItem('medterm_blood_best') || 'null'),
+    exam: {
+      status: 'setup',
+      questions: [],
+      answers: {},
+      flags: {},
+      currentIndex: 0,
+      secondsLeft: 25 * 60,
+      timerId: null
+    }
+  },
+
+  init() {
+    this.applyTheme();
+    this.applyLanguage();
+    this.render();
+  },
+
+  t(key) {
+    return I18N[this.state.lang][key] || key;
+  },
+
+  applyTheme() {
+    const html = document.documentElement;
+    if (this.state.theme === 'dark') html.classList.add('dark');
+    else html.classList.remove('dark');
+    localStorage.setItem('medterm_blood_theme', this.state.theme);
+  },
+
+  toggleTheme() {
+    this.state.theme = this.state.theme === 'light' ? 'dark' : 'light';
+    this.applyTheme();
+  },
+
+  applyLanguage() {
+    const html = document.documentElement;
+    const isAr = this.state.lang === 'ar';
+    html.setAttribute('lang', this.state.lang);
+    html.setAttribute('dir', isAr ? 'rtl' : 'ltr');
+    document.getElementById('lang-label').textContent = isAr ? 'English' : 'العربية';
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const k = el.getAttribute('data-i18n');
+      if (I18N[this.state.lang][k]) el.textContent = I18N[this.state.lang][k];
+    });
+    localStorage.setItem('medterm_blood_lang', this.state.lang);
+  },
+
+  toggleLanguage() {
+    this.state.lang = this.state.lang === 'en' ? 'ar' : 'en';
+    this.applyLanguage();
+    this.render();
+  },
+
+  navigate(view, sectionId = null) {
+    this.state.view = view;
+    if (sectionId !== null) {
+      this.state.selectedSection = sectionId;
+      this.state.studyPage = 1;
+    }
+    this.updateNavHighlight();
+    this.render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  },
+
+  updateNavHighlight() {
+    ['dashboard', 'study', 'exam'].forEach(v => {
+      const btn = document.getElementById(`nav-${v}`);
+      const mbtn = document.getElementById(`mnav-${v}`);
+      const active = this.state.view === v;
+      if (btn) {
+        btn.className = active
+          ? 'nav-btn px-4 py-1.5 rounded-lg text-sm font-bold bg-rose-600 text-white shadow transition'
+          : 'nav-btn px-4 py-1.5 rounded-lg text-sm font-semibold text-muted hover:text-rose-500 transition';
+      }
+      if (mbtn) {
+        mbtn.className = active
+          ? 'flex-1 py-1.5 rounded-lg text-xs font-bold text-center bg-rose-600 text-white shadow transition'
+          : 'flex-1 py-1.5 rounded-lg text-xs font-bold text-center text-muted transition';
+      }
+    });
+  },
+
+  showModal(title, body, onConfirm) {
+    const modal = document.getElementById('custom-modal');
+    document.getElementById('modal-title').textContent = title;
+    document.getElementById('modal-body').textContent = body;
+    const cancelBtn = document.getElementById('modal-cancel');
+    const confirmBtn = document.getElementById('modal-confirm');
+    cancelBtn.textContent = this.t('cancel');
+    confirmBtn.textContent = this.t('confirm');
+
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+
+    const cleanup = () => {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    cancelBtn.onclick = cleanup;
+    confirmBtn.onclick = () => {
+      cleanup();
+      onConfirm();
+    };
+  },
+
+  showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.classList.remove('hidden');
+    clearTimeout(this._toastTimer);
+    this._toastTimer = setTimeout(() => toast.classList.add('hidden'), 3000);
+  },
+
+  resetProgress() {
+    this.showModal(
+      this.t('resetConfirmTitle'),
+      this.t('resetConfirmBody'),
+      () => {
+        this.state.studyAnswers = {};
+        this.state.bestExamScore = null;
+        localStorage.removeItem('medterm_blood_answers');
+        localStorage.removeItem('medterm_blood_best');
+        this.render();
+        this.showToast(this.t('progressResetToast'));
+      }
+    );
+  },
+
+  saveStudyAnswer(qId, optIdx) {
+    this.state.studyAnswers[qId] = optIdx;
+    localStorage.setItem('medterm_blood_answers', JSON.stringify(this.state.studyAnswers));
+    this.render();
+  },
+
+  render() {
+    this.updateNavHighlight();
+    const root = document.getElementById('app-root');
+    if (this.state.view === 'dashboard') root.innerHTML = this.renderDashboard();
+    else if (this.state.view === 'study') root.innerHTML = this.renderStudyMode();
+    else if (this.state.view === 'exam') root.innerHTML = this.renderExamMode();
+  },
+
+  renderDashboard() {
+    const isAr = this.state.lang === 'ar';
+    const totalQ = QUESTION_BANK.length;
+    const answeredIds = Object.keys(this.state.studyAnswers);
+    const answeredCount = answeredIds.length;
+    let correctCount = 0;
+    answeredIds.forEach(id => {
+      const q = QUESTION_BANK.find(item => item.id === Number(id));
+      if (q && this.state.studyAnswers[id] === q.ans) correctCount++;
+    });
+    const accuracy = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
+    const bestExam = this.state.bestExamScore !== null ? `${this.state.bestExamScore}%` : '—';
+
+    const sectionCardsHtml = SECTIONS.map(sec => {
+      const secQs = QUESTION_BANK.filter(q => q.cat === sec.id);
+      let secAnswered = 0;
+      let secCorrect = 0;
+      secQs.forEach(q => {
+        if (this.state.studyAnswers[q.id] !== undefined) {
+          secAnswered++;
+          if (this.state.studyAnswers[q.id] === q.ans) secCorrect++;
+        }
+      });
+      const pct = Math.round((secAnswered / secQs.length) * 100);
+      const title = isAr ? sec.arTitle : sec.enTitle;
+      const desc = isAr ? sec.arDesc : sec.enDesc;
+
+      return `
+        <div onclick="app.navigate('study', '${sec.id}')" class="surface-card rounded-2xl p-5 cursor-pointer hover:border-rose-500 hover:shadow-lg flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-3 py-1 rounded-lg text-xs font-extrabold bg-rose-500/10 text-rose-600 dark:text-rose-400">
+                ${secQs.length} ${isAr ? 'سؤال' : 'Questions'}
+              </span>
+              <span class="text-xs font-bold text-muted">${secCorrect}/${secAnswered} ${isAr ? 'صحيح' : 'correct'}</span>
+            </div>
+            <h3 class="font-bold text-base sm:text-lg mb-2 group-hover:text-rose-500 transition">${title}</h3>
+            <p class="text-xs text-muted leading-relaxed mb-4">${desc}</p>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-semibold mb-1.5">
+              <span class="text-muted">${isAr ? 'الإنجاز' : 'Progress'}</span>
+              <span>${secAnswered} / ${secQs.length} (${pct}%)</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-rose-500 to-red-600 rounded-full transition-all duration-300" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    return `
+      <!-- Hero Banner -->
+      <section class="rounded-3xl bg-gradient-to-br from-rose-600 via-red-700 to-slate-900 text-white p-6 sm:p-10 mb-8 shadow-xl relative overflow-hidden">
+        <div class="relative z-10 max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-bold mb-4 backdrop-blur-sm">
+            <span>EN / عربي</span>
+            <span>•</span>
+            <span>${isAr ? 'نسخة مجانية بالكامل' : '100% Free Access'}</span>
+            <span>•</span>
+            <span>50 ${isAr ? 'سؤال شامل' : 'Complete Questions'}</span>
+          </div>
+          <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-3 leading-snug">${this.t('heroTitle')}</h2>
+          <p class="text-rose-100 text-sm sm:text-base mb-6 leading-relaxed">${this.t('heroDesc')}</p>
+          <div class="flex flex-wrap gap-3">
+            <button onclick="app.navigate('exam')" class="px-6 py-3 rounded-xl bg-white text-rose-800 font-extrabold text-sm hover:bg-rose-50 transition shadow-lg">
+              ${this.t('startExamBtn')}
+            </button>
+            <button onclick="app.navigate('study', 'all')" class="px-6 py-3 rounded-xl bg-rose-500/30 border border-white/30 text-white font-bold text-sm hover:bg-rose-500/40 transition">
+              ${this.t('browseChaptersBtn')}
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Stats Overview -->
+      <section class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        <div class="surface-card rounded-2xl p-5">
+          <p class="text-xs font-semibold text-muted mb-1">${this.t('totalQuestionsLabel')}</p>
+          <p class="text-2xl sm:text-3xl font-extrabold text-rose-600 dark:text-rose-400">${totalQ}</p>
+        </div>
+        <div class="surface-card rounded-2xl p-5">
+          <p class="text-xs font-semibold text-muted mb-1">${this.t('questionsAnsweredLabel')}</p>
+          <p class="text-2xl sm:text-3xl font-extrabold">${answeredCount}</p>
+        </div>
+        <div class="surface-card rounded-2xl p-5">
+          <p class="text-xs font-semibold text-muted mb-1">${this.t('overallAccuracyLabel')}</p>
+          <p class="text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400">${accuracy}%</p>
+        </div>
+        <div class="surface-card rounded-2xl p-5">
+          <p class="text-xs font-semibold text-muted mb-1">${this.t('bestExamScoreLabel')}</p>
+          <p class="text-2xl sm:text-3xl font-extrabold text-indigo-600 dark:text-indigo-400">${bestExam}</p>
+        </div>
+      </section>
+
+      <!-- Sections Grid Header -->
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <h2 class="text-xl font-extrabold">${this.t('topicsOverviewTitle')}</h2>
+        <button onclick="app.resetProgress()" class="px-3.5 py-2 rounded-xl surface-subtle text-xs font-bold text-rose-600 dark:text-rose-400 hover:border-rose-500 transition">
+          ${this.t('resetProgressBtn')}
+        </button>
+      </div>
+
+      <!-- 4 Section Cards -->
+      <section class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        ${sectionCardsHtml}
+      </section>
+    `;
+  },
+
+  renderStudyMode() {
+    const isAr = this.state.lang === 'ar';
+    const basePool = this.state.selectedSection === 'all'
+      ? QUESTION_BANK
+      : QUESTION_BANK.filter(q => q.cat === this.state.selectedSection);
+
+    const searchLower = this.state.studySearch.trim().toLowerCase();
+    const filtered = basePool.filter(q => {
+      const userAns = this.state.studyAnswers[q.id];
+      if (this.state.studyFilter === 'unanswered' && userAns !== undefined) return false;
+      if (this.state.studyFilter === 'correct' && userAns !== q.ans) return false;
+      if (this.state.studyFilter === 'incorrect' && (userAns === undefined || userAns === q.ans)) return false;
+
+      if (searchLower) {
+        const hay = `${q.en.q} ${q.ar.q} ${q.en.opts.join(' ')} ${q.ar.opts.join(' ')} ${q.en.exp} ${q.ar.exp}`.toLowerCase();
+        if (!hay.includes(searchLower)) return false;
+      }
+      return true;
+    });
+
+    const totalFiltered = filtered.length;
+    const totalPages = Math.max(1, Math.ceil(totalFiltered / this.state.perPage));
+    if (this.state.studyPage > totalPages) this.state.studyPage = totalPages;
+    const startIdx = (this.state.studyPage - 1) * this.state.perPage;
+    const pageItems = filtered.slice(startIdx, startIdx + this.state.perPage);
+
+    const secTabs = [
+      `<button onclick="app.selectStudySection('all')" class="px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition ${
+        this.state.selectedSection === 'all' ? 'bg-rose-600 text-white shadow' : 'surface-subtle text-muted hover:border-rose-500'
+      }">${isAr ? 'جميع الأقسام (50)' : 'All Sections (50)'}</button>`
+    ].concat(SECTIONS.map(sec => {
+      const active = sec.id === this.state.selectedSection;
+      return `
+        <button onclick="app.selectStudySection('${sec.id}')" class="px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition ${
+          active ? 'bg-rose-600 text-white shadow' : 'surface-subtle text-muted hover:border-rose-500'
+        }">
+          ${isAr ? sec.arTitle : sec.enTitle}
+        </button>
+      `;
+    })).join('');
+
+    const filters = [
+      { id: 'all', label: isAr ? `الكل (${basePool.length})` : `All (${basePool.length})` },
+      { id: 'unanswered', label: this.t('filterUnanswered') },
+      { id: 'correct', label: this.t('filterMastered') },
+      { id: 'incorrect', label: this.t('filterIncorrect') }
+    ];
+    const filterHtml = filters.map(f => `
+      <button onclick="app.setStudyFilter('${f.id}')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${
+        this.state.studyFilter === f.id
+          ? 'bg-slate-800 dark:bg-slate-200 text-white dark:text-slate-900 shadow-sm'
+          : 'surface-subtle text-muted hover:text-rose-500'
+      }">${f.label}</button>
+    `).join('');
+
+    const letters = ['A', 'B', 'C', 'D'];
+    const questionsHtml = pageItems.length === 0
+      ? `<div class="surface-card rounded-2xl p-10 text-center text-muted font-semibold">${this.t('noMatchingQuestions')}</div>`
+      : pageItems.map(q => {
+          const loc = isAr ? q.ar : q.en;
+          const chosen = this.state.studyAnswers[q.id];
+          const isAnswered = chosen !== undefined;
+          const secObj = SECTIONS.find(s => s.id === q.cat);
+
+          const optsHtml = loc.opts.map((optText, oIdx) => {
+            let cls = 'surface-subtle hover:border-rose-500';
+            let badgeCls = 'bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200';
+            if (isAnswered) {
+              if (oIdx === q.ans) {
+                cls = 'bg-emerald-500/15 border-emerald-500 text-emerald-900 dark:text-emerald-200';
+                badgeCls = 'bg-emerald-600 text-white';
+              } else if (oIdx === chosen) {
+                cls = 'bg-rose-500/15 border-rose-500 text-rose-900 dark:text-rose-200';
+                badgeCls = 'bg-rose-600 text-white';
+              } else {
+                cls = 'surface-subtle opacity-65';
+              }
+            }
+
+            return `
+              <button onclick="app.saveStudyAnswer(${q.id}, ${oIdx})" class="w-full text-start p-3.5 rounded-xl border transition flex items-start gap-3 ${cls}">
+                <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 ${badgeCls}">${letters[oIdx]}</span>
+                <span class="text-sm font-medium leading-relaxed pt-0.5">${optText}</span>
+              </button>
+            `;
+          }).join('');
+
+          const explanationHtml = isAnswered ? `
+            <div class="mt-4 p-4 rounded-xl bg-rose-500/10 border border-rose-500/30">
+              <div class="flex items-center gap-2 text-xs font-extrabold text-rose-700 dark:text-rose-300 uppercase tracking-wide mb-1">
+                <span>💡 ${this.t('explanationTitle')}</span>
+              </div>
+              <p class="text-sm leading-relaxed">${loc.exp}</p>
+            </div>
+          ` : '';
+
+          return `
+            <article class="surface-card rounded-2xl p-5 sm:p-6 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-1 rounded-lg bg-rose-500/10 text-rose-600 dark:text-rose-400 text-xs font-extrabold">
+                    ${this.t('questionWord')} #${q.id} / 50
+                  </span>
+                  <span class="px-2.5 py-1 rounded-lg surface-subtle text-xs font-bold text-muted">
+                    ${isAr ? secObj.arTitle : secObj.enTitle}
+                  </span>
+                </div>
+                ${isAnswered ? `
+                  <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg ${chosen === q.ans ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400' : 'bg-rose-500/15 text-rose-600 dark:text-rose-400'}">
+                    ${chosen === q.ans ? (isAr ? '✓ إجابة صحيحة' : '✓ Correct') : (isAr ? '✗ إجابة خاطئة' : '✗ Incorrect')}
+                  </span>
+                ` : ''}
+              </div>
+              <h3 class="text-base sm:text-lg font-bold leading-relaxed mb-4">${loc.q}</h3>
+              <div class="space-y-2.5">
+                ${optsHtml}
+              </div>
+              ${explanationHtml}
+            </article>
+          `;
+        }).join('');
+
+    return `
+      <div class="surface-card rounded-2xl p-5 mb-6">
+        <div class="flex items-center gap-2 overflow-x-auto pb-3 mb-4 border-b border-slate-200 dark:border-slate-800">
+          ${secTabs}
+        </div>
+
+        <div class="flex flex-col md:flex-row gap-3 justify-between">
+          <input
+            type="text"
+            value="${this.state.studySearch.replace(/"/g, '&quot;')}"
+            oninput="app.setStudySearch(this.value)"
+            placeholder="${this.t('searchPlaceholder')}"
+            class="flex-1 px-4 py-2.5 rounded-xl surface-subtle text-sm focus:outline-none focus:ring-2 focus:ring-rose-500"
+          />
+          <div class="flex flex-wrap gap-1.5">
+            ${filterHtml}
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-xs font-bold text-muted mb-4 px-1">
+        <span>${this.t('showingRange')} ${totalFiltered === 0 ? 0 : startIdx + 1}–${Math.min(startIdx + this.state.perPage, totalFiltered)} ${this.t('ofWord')} ${totalFiltered}</span>
+        <span>${isAr ? `صفحة ${this.state.studyPage} من ${totalPages}` : `Page ${this.state.studyPage} of ${totalPages}`}</span>
+      </div>
+
+      <div class="space-y-5 mb-6">
+        ${questionsHtml}
+      </div>
+
+      ${totalPages > 1 ? `
+        <div class="flex items-center justify-center gap-3 py-4">
+          <button onclick="app.changeStudyPage(-1)" ${this.state.studyPage === 1 ? 'disabled' : ''} class="px-5 py-2.5 rounded-xl surface-card text-sm font-bold disabled:opacity-40 hover:border-rose-500 transition">
+            ${this.t('prevPage')}
+          </button>
+          <span class="px-4 py-2 rounded-xl surface-subtle text-sm font-extrabold">
+            ${this.state.studyPage} / ${totalPages}
+          </span>
+          <button onclick="app.changeStudyPage(1)" ${this.state.studyPage === totalPages ? 'disabled' : ''} class="px-5 py-2.5 rounded-xl surface-card text-sm font-bold disabled:opacity-40 hover:border-rose-500 transition">
+            ${this.t('nextPage')}
+          </button>
+        </div>
+      ` : ''}
+    `;
+  },
+
+  selectStudySection(secId) {
+    this.state.selectedSection = secId;
+    this.state.studyPage = 1;
+    this.render();
+  },
+
+  setStudyFilter(f) {
+    this.state.studyFilter = f;
+    this.state.studyPage = 1;
+    this.render();
+  },
+
+  setStudySearch(val) {
+    this.state.studySearch = val;
+    this.state.studyPage = 1;
+    const pos = document.activeElement ? document.activeElement.selectionStart : val.length;
+    this.render();
+    const inp = document.querySelector('input[type="text"]');
+    if (inp) {
+      inp.focus();
+      inp.setSelectionRange(pos, pos);
+    }
+  },
+
+  changeStudyPage(delta) {
+    this.state.studyPage += delta;
+    this.render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  },
+
+  shuffleQuestionChoices(q) {
+    const indices = [0, 1, 2, 3];
+    for (let i = indices.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [indices[i], indices[j]] = [indices[j], indices[i]];
+    }
+    return {
+      ...q,
+      en: { ...q.en, opts: indices.map(i => q.en.opts[i]) },
+      ar: { ...q.ar, opts: indices.map(i => q.ar.opts[i]) },
+      ans: indices.indexOf(q.ans)
+    };
+  },
+
+  startTimedQuiz() {
+    let selected = [];
+    const counts = {
+      "Blood Components": 6,
+      "Roots & Combining Forms": 7,
+      "Prefixes": 6,
+      "Suffixes & Clinical": 6
+    };
+    for (const [cat, count] of Object.entries(counts)) {
+      const pool = QUESTION_BANK.filter(q => q.cat === cat).sort(() => Math.random() - 0.5);
+      selected = selected.concat(pool.slice(0, count).map(q => this.shuffleQuestionChoices(q)));
+    }
+    selected.sort(() => Math.random() - 0.5);
+
+    clearInterval(this.state.exam.timerId);
+    this.state.exam = {
+      status: 'active',
+      questions: selected,
+      answers: {},
+      flags: {},
+      currentIndex: 0,
+      secondsLeft: 25 * 60,
+      timerId: setInterval(() => this.tickExamTimer(), 1000)
+    };
+    this.render();
+  },
+
+  tickExamTimer() {
+    if (this.state.exam.status !== 'active') {
+      clearInterval(this.state.exam.timerId);
+      return;
+    }
+    this.state.exam.secondsLeft--;
+    const timerEl = document.getElementById('exam-timer-display');
+    if (timerEl) {
+      timerEl.textContent = this.formatTime(this.state.exam.secondsLeft);
+      if (this.state.exam.secondsLeft <= 180) timerEl.classList.add('text-rose-500');
+    }
+    if (this.state.exam.secondsLeft <= 0) this.finishExam();
+  },
+
+  formatTime(secs) {
+    const m = Math.floor(Math.max(0, secs) / 60).toString().padStart(2, '0');
+    const s = (Math.max(0, secs) % 60).toString().padStart(2, '0');
+    return `${m}:${s}`;
+  },
+
+  selectExamAnswer(optIdx) {
+    const idx = this.state.exam.currentIndex;
+    this.state.exam.answers[idx] = optIdx;
+    this.render();
+  },
+
+  toggleExamFlag() {
+    const idx = this.state.exam.currentIndex;
+    this.state.exam.flags[idx] = !this.state.exam.flags[idx];
+    this.render();
+  },
+
+  goExamQuestion(idx) {
+    if (idx >= 0 && idx < this.state.exam.questions.length) {
+      this.state.exam.currentIndex = idx;
+      this.render();
+    }
+  },
+
+  promptSubmitExam() {
+    this.showModal(
+      this.t('submitExamConfirmTitle'),
+      this.t('submitExamConfirmBody'),
+      () => this.finishExam()
+    );
+  },
+
+  finishExam() {
+    clearInterval(this.state.exam.timerId);
+    this.state.exam.status = 'finished';
+
+    let correct = 0;
+    this.state.exam.questions.forEach((q, idx) => {
+      if (this.state.exam.answers[idx] === q.ans) correct++;
+    });
+    const pct = Math.round((correct / this.state.exam.questions.length) * 100);
+    if (this.state.bestExamScore === null || pct > this.state.bestExamScore) {
+      this.state.bestExamScore = pct;
+      localStorage.setItem('medterm_blood_best', JSON.stringify(pct));
+    }
+    this.render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  },
+
+  renderExamMode() {
+    const isAr = this.state.lang === 'ar';
+    const exam = this.state.exam;
+
+    if (exam.status === 'setup') {
+      return `
+        <div class="max-w-2xl mx-auto surface-card rounded-3xl p-6 sm:p-10 shadow-lg my-4">
+          <div class="w-14 h-14 rounded-2xl bg-rose-500/15 text-rose-600 dark:text-rose-400 flex items-center justify-center mb-5">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mb-3">${this.t('examSetupTitle')}</h2>
+          <p class="text-sm sm:text-base text-muted mb-6 leading-relaxed">${this.t('examSetupDesc')}</p>
+
+          <ul class="space-y-3 mb-8 text-sm">
+            <li class="flex items-center gap-3 p-3 rounded-xl surface-subtle">
+              <span class="text-rose-500 font-bold">01</span>
+              <span class="font-semibold">${this.t('examRules1')}</span>
+            </li>
+            <li class="flex items-center gap-3 p-3 rounded-xl surface-subtle">
+              <span class="text-rose-500 font-bold">02</span>
+              <span class="font-semibold">${this.t('examRules2')}</span>
+            </li>
+            <li class="flex items-center gap-3 p-3 rounded-xl surface-subtle">
+              <span class="text-rose-500 font-bold">03</span>
+              <span class="font-semibold">${this.t('examRules3')}</span>
+            </li>
+            <li class="flex items-center gap-3 p-3 rounded-xl surface-subtle">
+              <span class="text-rose-500 font-bold">04</span>
+              <span class="font-semibold">${this.t('examRules4')}</span>
+            </li>
+          </ul>
+
+          <button onclick="app.startTimedQuiz()" class="w-full py-4 rounded-2xl bg-gradient-to-r from-rose-600 to-red-700 hover:from-rose-700 hover:to-red-800 text-white font-extrabold text-base shadow-lg transition">
+            ${this.t('beginExamNow')}
+          </button>
+        </div>
+      `;
+    }
+
+    if (exam.status === 'active') {
+      const idx = exam.currentIndex;
+      const q = exam.questions[idx];
+      const loc = isAr ? q.ar : q.en;
+      const chosen = exam.answers[idx];
+      const isFlagged = !!exam.flags[idx];
+      const letters = ['A', 'B', 'C', 'D'];
+      const secObj = SECTIONS.find(s => s.id === q.cat);
+
+      const optsHtml = loc.opts.map((optText, oIdx) => {
+        const selected = chosen === oIdx;
+        return `
+          <button onclick="app.selectExamAnswer(${oIdx})" class="w-full text-start p-4 rounded-xl border transition flex items-start gap-3 ${
+            selected
+              ? 'bg-rose-500/15 border-rose-500 ring-1 ring-rose-500'
+              : 'surface-subtle hover:border-rose-400'
+          }">
+            <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 ${
+              selected ? 'bg-rose-600 text-white' : 'bg-slate-200 dark:bg-slate-700'
+            }">${letters[oIdx]}</span>
+            <span class="text-sm sm:text-base font-medium leading-relaxed pt-0.5">${optText}</span>
+          </button>
+        `;
+      }).join('');
+
+      const paletteHtml = exam.questions.map((_, pIdx) => {
+        const ans = exam.answers[pIdx] !== undefined;
+        const flg = !!exam.flags[pIdx];
+        const curr = pIdx === idx;
+        let btnCls = 'surface-subtle text-muted';
+        if (ans) btnCls = 'bg-rose-600 text-white border-rose-600';
+        if (flg) btnCls = 'bg-amber-500 text-white border-amber-500';
+        if (curr) btnCls += ' ring-2 ring-offset-2 ring-slate-800 dark:ring-slate-200 dark:ring-offset-slate-900';
+
+        return `
+          <button onclick="app.goExamQuestion(${pIdx})" class="h-9 rounded-lg text-xs font-extrabold border transition ${btnCls}">
+            ${pIdx + 1}
+          </button>
+        `;
+      }).join('');
+
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="lg:col-span-2 space-y-4">
+            <div class="surface-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <span class="text-xs font-bold text-muted">${this.t('timeRemaining')}:</span>
+                <span id="exam-timer-display" class="text-lg font-extrabold font-mono ${exam.secondsLeft <= 180 ? 'text-rose-500' : 'text-rose-600 dark:text-rose-400'}">
+                  ${this.formatTime(exam.secondsLeft)}
+                </span>
+              </div>
+              <button onclick="app.promptSubmitExam()" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow transition">
+                ${this.t('submitExam')}
+              </button>
+            </div>
+
+            <div class="surface-card rounded-2xl p-6 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <div class="flex items-center gap-2">
+                  <span class="px-3 py-1 rounded-lg bg-rose-500/15 text-rose-600 dark:text-rose-300 text-xs font-extrabold">
+                    ${this.t('questionWord')} ${idx + 1} ${this.t('ofWord')} 25
+                  </span>
+                  <span class="px-2.5 py-1 rounded-lg surface-subtle text-xs font-bold text-muted">
+                    ${isAr ? secObj.arTitle : secObj.enTitle}
+                  </span>
+                </div>
+                <button onclick="app.toggleExamFlag()" class="px-3 py-1.5 rounded-lg text-xs font-bold border transition ${
+                  isFlagged
+                    ? 'bg-amber-500/20 border-amber-500 text-amber-600 dark:text-amber-300'
+                    : 'surface-subtle text-muted hover:border-amber-500'
+                }">
+                  🚩 ${isFlagged ? this.t('flagged') : this.t('flagQuestion')}
+                </button>
+              </div>
+
+              <h3 class="text-base sm:text-xl font-bold leading-relaxed mb-6">${loc.q}</h3>
+
+              <div class="space-y-3 mb-6">
+                ${optsHtml}
+              </div>
+
+              <div class="flex items-center justify-between pt-4 border-t border-slate-200 dark:border-slate-800">
+                <button onclick="app.goExamQuestion(${idx - 1})" ${idx === 0 ? 'disabled' : ''} class="px-5 py-2.5 rounded-xl surface-subtle text-sm font-bold disabled:opacity-40 hover:border-rose-500 transition">
+                  ${this.t('previousQ')}
+                </button>
+                <button onclick="app.goExamQuestion(${idx + 1})" ${idx === 24 ? 'disabled' : ''} class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold disabled:opacity-40 transition">
+                  ${this.t('nextQ')}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="surface-card rounded-2xl p-5 h-fit">
+            <h4 class="text-sm font-extrabold mb-3">${this.t('navigatorTitle')} (${Object.keys(exam.answers).length}/25)</h4>
+            <div class="grid grid-cols-5 gap-2 mb-5">
+              ${paletteHtml}
+            </div>
+            <div class="flex flex-wrap gap-3 text-xs text-muted pt-3 border-t border-slate-200 dark:border-slate-800">
+              <span class="flex items-center gap-1.5"><i class="w-3 h-3 rounded bg-rose-600 inline-block"></i> ${this.t('answeredLegend')}</span>
+              <span class="flex items-center gap-1.5"><i class="w-3 h-3 rounded bg-amber-500 inline-block"></i> ${this.t('flaggedLegend')}</span>
+              <span class="flex items-center gap-1.5"><i class="w-3 h-3 rounded surface-subtle inline-block"></i> ${this.t('unansweredLegend')}</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Results Screen
+    let totalCorrect = 0;
+    const secStats = {};
+    SECTIONS.forEach(s => secStats[s.id] = { total: 0, correct: 0 });
+
+    exam.questions.forEach((q, idx) => {
+      secStats[q.cat].total++;
+      if (exam.answers[idx] === q.ans) {
+        totalCorrect++;
+        secStats[q.cat].correct++;
+      }
+    });
+
+    const scorePct = Math.round((totalCorrect / 25) * 100);
+    const passed = scorePct >= 70;
+    const letters = ['A', 'B', 'C', 'D'];
+
+    const breakdownHtml = SECTIONS.map(sec => {
+      const st = secStats[sec.id];
+      const pct = st.total > 0 ? Math.round((st.correct / st.total) * 100) : 0;
+      return `
+        <div class="p-3.5 rounded-xl surface-subtle">
+          <div class="flex justify-between text-xs font-bold mb-1.5">
+            <span>${isAr ? sec.arTitle : sec.enTitle}</span>
+            <span>${st.correct}/${st.total} (${pct}%)</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+            <div class="h-full ${pct >= 70 ? 'bg-emerald-500' : 'bg-amber-500'} rounded-full" style="width: ${pct}%"></div>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    const reviewHtml = exam.questions.map((q, idx) => {
+      const loc = isAr ? q.ar : q.en;
+      const userAns = exam.answers[idx];
+      const isRight = userAns === q.ans;
+      const secObj = SECTIONS.find(s => s.id === q.cat);
+
+      return `
+        <div class="surface-card rounded-2xl p-5 border-l-4 ${isRight ? 'border-l-emerald-500' : 'border-l-rose-500'}">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-extrabold text-muted">
+              ${this.t('questionWord')} ${idx + 1}/25 • ${isAr ? secObj.arTitle : secObj.enTitle}
+            </span>
+            <span class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold ${isRight ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400' : 'bg-rose-500/15 text-rose-600 dark:text-rose-400'}">
+              ${isRight ? (isAr ? '✓ صحيح' : '✓ Correct') : (isAr ? '✗ خطأ' : '✗ Incorrect')}
+            </span>
+          </div>
+          <p class="font-bold text-sm sm:text-base mb-3">${loc.q}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs mb-3">
+            <div class="p-2.5 rounded-lg ${isRight ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300' : 'bg-rose-500/10 text-rose-700 dark:text-rose-300'}">
+              <strong>${this.t('yourAnswer')}:</strong>
+              ${userAns !== undefined ? `${letters[userAns]}. ${loc.opts[userAns]}` : this.t('notAnswered')}
+            </div>
+            <div class="p-2.5 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">
+              <strong>${this.t('correctAnswer')}:</strong>
+              ${letters[q.ans]}. ${loc.opts[q.ans]}
+            </div>
+          </div>
+          <p class="text-xs text-muted leading-relaxed bg-rose-500/5 p-3 rounded-lg">
+            <strong>💡 ${this.t('explanationTitle')}:</strong> ${loc.exp}
+          </p>
+        </div>
+      `;
+    }).join('');
+
+    return `
+      <div class="surface-card rounded-3xl p-6 sm:p-8 mb-6 shadow-md">
+        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pb-6 mb-6 border-b border-slate-200 dark:border-slate-800">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold mb-2 ${
+              passed ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400' : 'bg-amber-500/15 text-amber-600 dark:text-amber-400'
+            }">
+              ${passed ? this.t('passedBadge') : this.t('needsReviewBadge')}
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold">${this.t('examResultsTitle')}</h2>
+          </div>
+          <div class="flex items-center gap-4">
+            <div class="text-center px-5 py-3 rounded-2xl surface-subtle">
+              <p class="text-xs text-muted font-bold">${this.t('scoreLabel')}</p>
+              <p class="text-3xl font-extrabold text-rose-600 dark:text-rose-400">${totalCorrect}/25 (${scorePct}%)</p>
+            </div>
+            <button onclick="app.startTimedQuiz()" class="px-5 py-3.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-extrabold shadow transition">
+              ${this.t('retakeExamBtn')}
+            </button>
+          </div>
+        </div>
+
+        <h3 class="text-base font-extrabold mb-3">${this.t('sectionBreakdownTitle')}</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          ${breakdownHtml}
+        </div>
+      </div>
+
+      <h3 class="text-xl font-extrabold mb-4">${this.t('reviewAnswersTitle')}</h3>
+      <div class="space-y-4">
+        ${reviewHtml}
+      </div>
+    `;
+  }
+};
+
+document.addEventListener('contextmenu', e => {
+  if (!['INPUT', 'TEXTAREA'].includes(e.target.tagName)) e.preventDefault();
+});
+document.addEventListener('copy', e => {
+  if (!['INPUT', 'TEXTAREA'].includes(e.target.tagName)) e.preventDefault();
+});
+document.addEventListener('cut', e => {
+  if (!['INPUT', 'TEXTAREA'].includes(e.target.tagName)) e.preventDefault();
+});
+document.addEventListener('keydown', e => {
+  if (
+    e.key === 'F12' ||
+    (e.ctrlKey && e.shiftKey && ['I', 'J', 'C', 'i', 'j', 'c'].includes(e.key)) ||
+    (e.ctrlKey && ['u', 'U', 's', 'S', 'p', 'P'].includes(e.key)) ||
+    (e.ctrlKey && ['c', 'C', 'a', 'A'].includes(e.key) && !['INPUT', 'TEXTAREA'].includes(e.target.tagName))
+  ) {
+    e.preventDefault();
+  }
+});
+
+window.addEventListener('DOMContentLoaded', () => {
+  app.init();
+});
+</script>
+</body>
+</html>
